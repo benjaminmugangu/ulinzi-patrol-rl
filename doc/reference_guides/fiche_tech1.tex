@@ -1,0 +1,1158 @@
+% ============================================================
+%  GUIDE TECHNIQUE COMPLET — PARTIE 1
+%  Projet : Ulinzi — Optimisation des Patrouilles de Sécurité
+%  Auteur : MUGANGU MUGISHO Benjamin — ULPGL Goma
+%  Préparé par : Antigravity (mentor technique)
+% ============================================================
+
+\documentclass[12pt,a4paper]{report}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\setlength{\headheight}{15.6pt}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{mdframed}
+\usetikzlibrary{shapes,arrows,positioning}
+
+% --- Couleurs ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{infobox}{rgb}{0.9,0.95,1.0}
+\definecolor{warnbox}{rgb}{1.0,0.95,0.85}
+\definecolor{tipbox}{rgb}{0.9,1.0,0.9}
+
+% --- Style Code ---
+\lstset{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    tabsize=2
+}
+
+% --- Boîtes pédagogiques ---
+\tcbuselibrary{skins,breakable}
+
+\newtcolorbox{definitionbox}[1]{
+    colback=infobox,
+    colframe=blue!60!black,
+    title=\textbf{Définition~: #1},
+    fonttitle=\bfseries,
+    breakable
+}
+
+\newtcolorbox{etapebox}[1]{
+    colback=tipbox,
+    colframe=green!50!black,
+    title=\textbf{Étape~: #1},
+    fonttitle=\bfseries,
+    breakable
+}
+
+\newtcolorbox{attentionbox}{
+    colback=warnbox,
+    colframe=orange!80!black,
+    title=\textbf{Attention},
+    fonttitle=\bfseries,
+    breakable
+}
+
+\newtcolorbox{examplebox}[1]{
+    colback=gray!8,
+    colframe=gray!60,
+    title=\textbf{Exemple concret~: #1},
+    fonttitle=\bfseries,
+    breakable
+}
+
+% --- En-têtes ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Titres ---
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\huge\color{blue!70!black}}
+  {\filleft\Large Partie \thechapter}
+  {1ex}
+  {\titlerule[2pt]\vspace{2ex}\filright}
+  [\vspace{2ex}\titlerule]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{blue!60!black}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{black}}
+  {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{gray!50!black}}
+  {\thesubsubsection}{1em}{}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{2cm}
+        {\Huge \textbf{Guide Technique Complet}}\\[0.5cm]
+        {\Large Partie 1 — Fondements, Environnement et Conception}\\[1cm]
+        \rule{\linewidth}{1mm}\\[0.5cm]
+        {\huge \textbf{ULINZI}}\\[0.3cm]
+        {\large Optimisation des Patrouilles de Sécurité Urbaine\\
+        via l'Apprentissage par Renforcement}\\[0.5cm]
+        \rule{\linewidth}{1mm}\\[1cm]
+        {\large Projet de mémoire de~: \textbf{MUGANGU MUGISHO Benjamin}\\
+        Université Libre des Pays des Grands Lacs --- Goma\\
+        Master en Génie Informatique}\\[1.5cm]
+        {\normalsize \emph{``Ce guide est écrit pour toi, même si tu pars de zéro.\\
+        Chaque concept est expliqué, chaque étape est détaillée.''}}\\[2cm]
+        {\large \textbf{Année Académique 2025--2026}}
+    \end{center}
+\end{titlepage}
+
+% --- Table des matières ---
+\tableofcontents
+\newpage
+
+% ============================================================
+% AVANT-PROPOS
+% ============================================================
+\chapter*{Avant-propos : Comment lire ce guide ?}
+\addcontentsline{toc}{chapter}{Avant-propos : Comment lire ce guide ?}
+
+Ce guide a été conçu pour t'accompagner pas à pas dans la réalisation de ton mémoire de Master~2, intitulé \textit{``Conception et Développement d'une Plateforme Web pour l'Optimisation des Patrouilles de Sécurité Urbaine via l'Apprentissage par Renforcement''}.
+
+\medskip
+Il est divisé en \textbf{trois grandes parties} :
+
+\begin{itemize}
+    \item \textbf{Partie 1 (ce document)} : Comprendre le projet, les concepts théoriques, installer les outils, et concevoir l'architecture.
+    \item \textbf{Partie 2} : Coder l'environnement RL, entraîner l'agent, développer le backend et le frontend.
+    \item \textbf{Partie 3} : Analyser les résultats, rédiger la discussion, préparer la soutenance.
+\end{itemize}
+
+\medskip
+\begin{tcolorbox}[colback=blue!5, colframe=blue!80!black, title=\textbf{Symboles utilisés dans ce guide}]
+\begin{itemize}[leftmargin=2cm]
+    \item[\textcolor{blue}{\textbf{[DÉFI]}}}] Un concept qui demande plus de concentration.
+    \item[\textcolor{green!60!black}{\textbf{[ÉTAPE]}}] Une action concrète à effectuer.
+    \item[\textcolor{orange}{\textbf{[ATTENTION]}}] Une erreur fréquente à éviter.
+    \item[\textcolor{gray}{\textbf{[EXEMPLE]}}] Un cas concret pour illustrer.
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+
+% ============================================================
+% CHAPITRE 1 : COMPRENDRE LE PROJET
+% ============================================================
+\chapter{Comprendre le Projet Ulinzi de A à Z}
+
+\section{Le problème concret à résoudre}
+
+\subsection{La situation à Goma}
+
+Goma est une ville de plus de 2~millions d'habitants dans l'est de la République Démocratique du Congo. C'est une ville en pleine croissance, mais aussi une ville confrontée à des défis sécuritaires importants : criminalité, tensions géopolitiques régionales, et urbanisation rapide sans infrastructure numérique adéquate pour la sécurité publique.
+
+\medskip
+\textbf{Le problème fondamental est le suivant} : les agents de sécurité qui patrouillent dans Goma suivent des trajets aléatoires ou des trajets identiques chaque jour. Résultat~:
+
+\begin{itemize}
+    \item Ils passent trop souvent dans des zones calmes.
+    \item Ils ne couvrent pas assez les zones dangereuses (les \og hot spots\fg{}).
+    \item Quand une alerte est lancée, le temps de réponse est trop long car le véhicule est trop loin.
+    \item Il n'y a aucune traçabilité des patrouilles effectuées.
+\end{itemize}
+
+\begin{examplebox}{Analogie simple}
+Imagine un gardien de museum qui doit surveiller 20 salles. S'il tourne en boucle toujours dans le même sens, un voleur peut facilement calculer quand la salle est vide. Notre projet crée un gardien \textit{intelligent} qui varie ses trajets de façon stratégique et non prévisible, tout en prioritisant toujours les salles les plus précieuses.
+\end{examplebox}
+
+\subsection{La solution proposée : la plateforme Ulinzi}
+
+Le mot \textit{Ulinzi} signifie \textbf{sécurité} en swahili.
+
+\medskip
+Notre solution est un \textbf{système informatique complet} composé de trois éléments :
+
+\begin{enumerate}
+    \item \textbf{Un cerveau IA} : un algorithme d'Apprentissage par Renforcement (RL) qui apprend à générer des itinéraires de patrouille optimaux, comme un joueur d'échecs qui apprend à anticiper les coups.
+    \item \textbf{Un simulateur} : le logiciel SUMO qui reproduit fidèlement les rues de Goma, avec le trafic, pour entraîner et tester le cerveau IA sans risque.
+    \item \textbf{Une plateforme web} : une interface sur ordinateur (ou tablette) que les responsables de la sécurité peuvent utiliser pour voir les patrouilles en temps réel et envoyer des alertes.
+\end{enumerate}
+
+\section{La vision globale : comment tout s'articule}
+
+Voici comment tous les éléments du projet communiquent entre eux~:
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[node distance=1.8cm, font=\small, >=stealth']
+    \tikzstyle{box} = [draw, rectangle, fill=blue!10, text width=3.5cm, text centered, minimum height=1cm, rounded corners]
+    \tikzstyle{ai}  = [draw, rectangle, fill=green!15, text width=3.5cm, text centered, minimum height=1cm, rounded corners, thick]
+    \tikzstyle{sim} = [draw, rectangle, fill=orange!15, text width=3.5cm, text centered, minimum height=1cm, rounded corners, dashed]
+
+    \node[box]  (web)    {Interface Web\\(Next.js)};
+    \node[box,  below=of web]  (api)   {Backend API\\(FastAPI + Python)};
+    \node[ai,   right=2.5cm of api]   (rl)    {Moteur RL\\(PPO + Gymnasium)};
+    \node[sim,  below=of rl]   (sumo)  {Simulateur SUMO\\(Réseau de Goma)};
+    \node[box,  below=of api]  (db)    {Base de données\\(PostgreSQL)};
+
+    \draw[<->, thick] (web)  -- node[right, font=\scriptsize]{REST/JSON} (api);
+    \draw[<->, thick] (api)  -- node[above, font=\scriptsize]{Commandes} (rl);
+    \draw[<->, thick] (api)  -- (db);
+    \draw[->,  thick, dashed] (rl) -- node[right, font=\scriptsize]{TraCI} (sumo);
+\end{tikzpicture}
+\caption{Vision globale de l'architecture du projet Ulinzi}
+\end{figure}
+
+\begin{definitionbox}{Ce que fait chaque composant}
+\begin{itemize}
+    \item \textbf{Interface Web (Next.js)} : Ce que l'utilisateur voit. Une carte de Goma avec la position de la patrouille, les alertes, les stats.
+    \item \textbf{Backend API (FastAPI)} : Le \og chef d'orchestre\fg{}. Il reçoit les requêtes du navigateur, interroge la base de données, et communique avec le moteur RL.
+    \item \textbf{Moteur RL} : Le \og cerveau\fg{}. Il calcule, à chaque instant, le meilleur prochain tronçon de rue à emprunter.
+    \item \textbf{SUMO} : Le \og terrain d'entraînement virtuel\fg{}. Le moteur RL y apprend à conduire avant d'être utilisé en situation réelle.
+    \item \textbf{PostgreSQL} : La \og mémoire\fg{}. Il stocke les incidents, les historiques de patrouilles, les zones à risque.
+\end{itemize}
+\end{definitionbox}
+
+% ============================================================
+% CHAPITRE 2 : LES CONCEPTS THÉORIQUES
+% ============================================================
+\chapter{Les Concepts Théoriques Expliqués Simplement}
+
+\section{L'Apprentissage par Renforcement (RL)}
+
+\subsection{Qu'est-ce que c'est, concrètement ?}
+
+L'Apprentissage par Renforcement (en anglais \textit{Reinforcement Learning} ou \textbf{RL}) est une façon d'apprendre à une machine à prendre des décisions, comme on apprend à un animal à obéir à des ordres~: avec des \textbf{récompenses} quand il fait bien, et des \textbf{punitions} quand il fait mal.
+
+\begin{examplebox}{Analogie avec un enfant}
+Un enfant apprend à marcher par essais et erreurs. Il essaie un pas, tombe (punition), essaie encore, réussit (récompense). Après des milliers d'essais, il marche parfaitement. Notre agent IA fait la même chose, mais dans les rues de Goma, pour apprendre à patrouiller.
+\end{examplebox}
+
+\subsection{Les 5 éléments fondamentaux du RL}
+
+\begin{definitionbox}{Les composants du Reinforcement Learning}
+Tout système de RL est défini par 5 éléments~:
+\begin{enumerate}
+    \item \textbf{L'agent} : celui qui prend les décisions. Dans notre projet, c'est l'algorithme PPO.
+    \item \textbf{L'environnement} : le monde dans lequel l'agent évolue. Ici, c'est le réseau routier de Goma simulé dans SUMO.
+    \item \textbf{L'état} $s_t$ : la situation actuelle perçue par l'agent (position GPS, zones à risque proches, présence d'une alerte, etc.).
+    \item \textbf{L'action} $a_t$ : ce que l'agent décide de faire (prendre la rue A, ou la rue B à la prochaine intersection).
+    \item \textbf{La récompense} $r_t$ : un score calculé après chaque décision (ex: $+10$ si l'agent passe dans un hot spot, $-5$ s'il prend une rue déjà visitée récemment).
+\end{enumerate}
+\end{definitionbox}
+
+\subsection{La boucle d'apprentissage}
+
+La boucle de base fonctionne comme suit~:
+
+\begin{enumerate}
+    \item L'agent observe l'état actuel $s_t$ (position actuelle sur la carte de Goma).
+    \item Il choisit une action $a_t$ (aller tout droit, tourner à gauche...).
+    \item L'environnement (SUMO) exécute l'action et calcule ~:
+        \begin{itemize}
+            \item Le nouvel état $s_{t+1}$ (nouvelle position).
+            \item La récompense $r_t$ (était-ce un bon choix ?).
+        \end{itemize}
+    \item L'agent mémorise ce qu'il a appris et recommence.
+\end{enumerate}
+
+Après des \textbf{millions} d'itérations, l'agent connaît par cœur quelle action prendre dans chaque situation.
+
+\section{Le Processus de Décision Markovien (MDP)}
+
+\subsection{Pourquoi ce concept est indispensable ?}
+
+Le MDP est le \textbf{cadre mathématique} qui donne une structure formelle au RL. C'est la fondation théorique de tout ce projet.
+
+\begin{definitionbox}{Processus de Décision Markovien (MDP)}
+Un MDP est défini par le quintuplet $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$ où~:
+\begin{itemize}
+    \item $\mathcal{S}$ : \textbf{Espace des états} --- l'ensemble de toutes les situations possibles.
+    \item $\mathcal{A}$ : \textbf{Espace des actions} --- l'ensemble de toutes les décisions possibles.
+    \item $\mathcal{P}(s'|s,a)$ : \textbf{Fonction de transition} --- la probabilité d'aller dans l'état $s'$ si on est dans l'état $s$ et qu'on fait l'action $a$.
+    \item $\mathcal{R}(s,a,s')$ : \textbf{Fonction de récompense} --- le score reçu pour ce choix.
+    \item $\gamma \in [0,1]$ : \textbf{Facteur d'escompte} --- à quel point on valorise les récompenses futures par rapport à celles immédiates.
+\end{itemize}
+\end{definitionbox}
+
+\subsection{La Propriété de Markov : l'hypothèse clé}
+
+\begin{definitionbox}{Propriété de Markov}
+\og L'avenir dépend uniquement du présent, \textbf{pas} du passé.\fg{}\\[0.3cm]
+Formellement : $\mathbb{P}[s_{t+1} | s_t, a_t] = \mathbb{P}[s_{t+1} | s_t, a_t, s_{t-1}, a_{t-1}, \ldots]$
+\end{definitionbox}
+
+\begin{examplebox}{Ce que ça veut dire pour notre projet}
+Pour décider de la prochaine rue à prendre, l'agent n'a besoin que de savoir~: sa position actuelle, les hot spots proches, et s'il y a une alerte active. Il n'a \textbf{pas} besoin de savoir toutes les rues empruntées depuis le début de la patrouille. Le présent suffit.
+\end{examplebox}
+
+\subsection{Application concrète au projet Ulinzi}
+
+Voici comment nous avons formalisé les éléments du MDP pour notre projet~:
+
+\subsubsection{L'espace d'état $\mathcal{S}$ : ce que \og voit\fg{} notre agent}
+
+Le vecteur d'état $s_t$ capture tout ce que l'agent doit savoir à l'instant $t$~:
+
+\begin{equation}
+    s_t = \bigl[P_t,\ V_t,\ \mathbf{H}_t,\ \mathbf{T}_t,\ A_t\bigr]
+\end{equation}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Variable} & \textbf{Signification} & \textbf{Type} \\ \midrule
+$P_t$ & Position GPS actuelle du véhicule & Réel $(x, y)$ \\
+$V_t$ & Vitesse actuelle & Réel (km/h) \\
+$\mathbf{H}_t$ & Niveaux de risque des hot spots proches & Vecteur de réels \\
+$\mathbf{T}_t$ & Temps depuis la dernière visite de chaque zone & Vecteur entiers \\
+$A_t$ & Alerte active ? (et ses coordonnées) & Booléen + réels \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{L'espace d'actions $\mathcal{A}$ : ce que peut \og faire\fg{} notre agent}
+
+À chaque intersection du réseau routier de Goma, l'agent choisit \textbf{quelle rue prendre parmi les routes disponibles}. L'action $a_t$ est l'identifiant de la prochaine arête (segment de rue) du graphe routier.
+
+\begin{attentionbox}
+Ceci est très différent de la gestion des feux tricolores ! Ici, l'agent \textbf{navigue} activement dans la ville, il ne contrôle pas des signaux. C'est une erreur de confusion fréquente.
+\end{attentionbox}
+
+\subsubsection{La fonction de récompense $\mathcal{R}$ : noter chaque décision}
+
+C'est l'élément le plus important. Si notre récompense est mal conçue, l'agent apprendra de mauvaises habitudes. Nous utilisons une \textbf{récompense pondérée multi-objectif}~:
+
+\begin{equation}
+    r_t = \underbrace{\alpha \cdot R_{\text{cov}}}_{\text{couverture}} + \underbrace{\beta \cdot R_{\text{dist}}}_{\text{réactivité}} - \underbrace{\lambda \cdot R_{\text{pen}}}_{\text{pénalités}}
+\end{equation}
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Terme} & \textbf{Variable} & \textbf{Ce qu'il représente} & \textbf{Signe} \\\midrule
+Couverture & $R_{\text{cov}}$ & Passage dans un hot spot & $+$ \\
+Réactivité & $R_{\text{dist}}$ & Proximité d'une alerte active & $+$ \\
+Redondance & $R_{\text{pen}}$ & Revisiter une zone trop tôt & $-$ \\
+Carburant & $R_{\text{pen}}$ & Trajet excessivement long & $-$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Le facteur d'escompte $\gamma$ : valoriser l'avenir}
+
+$\gamma = 0.99$ dans notre projet. Cela signifie~:
+\begin{itemize}
+    \item Si $\gamma = 0$ : l'agent ne pense qu'à la récompense \textbf{immédiate} (très court terme --- mauvais).
+    \item Si $\gamma = 1$ : l'agent valorise autant les récompenses de \textbf{demain} que celles d'aujourd'hui.
+    \item $\gamma = 0.99$ : excellent équilibre --- l'agent planifie sur le long terme tout en ne négligeant pas le présent.
+\end{itemize}
+
+\subsection{L'équation de Bellman : le c\oe ur du calcul}
+
+L'objectif de l'agent est de trouver la politique $\pi^*(a|s)$ qui maximise les récompenses cumulées. La valeur d'un état est calculée par l'\textbf{Équation de Bellman}~:
+
+\begin{equation}
+    V^{\pi}(s) = \sum_{a} \pi(a|s) \sum_{s', r} p(s', r \mid s, a) \bigl[r + \gamma \cdot V^{\pi}(s')\bigr]
+\end{equation}
+
+\begin{definitionbox}{Ce que dit l'Équation de Bellman, en français}
+\og La valeur d'être dans l'état $s$ est égale à la récompense immédiate que j'espère recevoir, \textbf{plus} la valeur (actualisée par $\gamma$) du prochain état dans lequel je me retrouverai.\fg{}\\[0.3cm]
+En d'autres termes : une bonne position sur la carte vaut ce qu'elle peut me rapporter maintenant \textbf{et} ce qu'elle me permettra de gagner ensuite.
+\end{definitionbox}
+
+\section{L'algorithme PPO (Proximal Policy Optimization)}
+
+\subsection{Pourquoi PPO et pas un autre algorithme ?}
+
+Il existe de nombreux algorithmes de RL (DQN, A3C, SAC, DDPG\ldots). Nous avons choisi \textbf{PPO} pour plusieurs raisons~:
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Critère} & \textbf{DQN} & \textbf{PPO} \\ \midrule
+Type d'action & Discret seulement & Discret et continu \\
+Stabilité de l'entraînement & Moyenne & \textbf{Très bonne} \\
+Simplicité d'implémentation & Moyenne & \textbf{Excellente} \\
+Réseaux de neurones nécessaires & 1 & 2 (acteur + critique) \\
+Utilisation en recherche & Ancienne & \textbf{Standard actuel (2025)} \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Comment fonctionne PPO ?}
+
+PPO est un algorithme de la famille \textit{Policy Gradient}. Il fonctionne en deux phases~:
+
+\begin{enumerate}
+    \item \textbf{Phase de collecte} : L'agent joue plusieurs parties dans SUMO et accumule des expériences $(s_t, a_t, r_t, s_{t+1})$.
+    \item \textbf{Phase de mise à jour} : L'algorithme utilise ces expériences pour améliorer sa politique $\pi$, \textbf{mais sans changer trop brutalement} (c'est le \og Proximal\fg{} dans PPO). Il utilise un mécanisme de \textit{clipping} pour cela.
+\end{enumerate}
+
+\begin{definitionbox}{Le mécanisme de \textit{clipping} de PPO}
+PPO introduit un ratio $r(\theta) = \frac{\pi_\theta(a|s)}{\pi_{\theta_{\text{old}}}(a|s)}$ et clippe les mises à jour avec~:
+\begin{equation}
+    L^{\text{CLIP}}(\theta) = \mathbb{E}_t \bigl[\min\bigl(r_t(\theta) \hat{A}_t,\ \text{clip}(r_t(\theta), 1-\varepsilon, 1+\varepsilon) \hat{A}_t\bigr)\bigr]
+\end{equation}
+où $\varepsilon = 0.2$ est le paramètre de clipping. \textbf{En pratique}~: PPO accepte les améliorations, mais refuse les changements trop radicaux qui pourraient déstabiliser l'agent. C'est ce qui le rend si stable.
+\end{definitionbox}
+
+\subsection{Les hyperparamètres utilisés dans notre projet}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Hyperparamètre} & \textbf{Valeur} & \textbf{Rôle} \\ \midrule
+Learning Rate & $3 \times 10^{-4}$ & Vitesse d'apprentissage \\
+Gamma $\gamma$ & $0.99$ & Valorisation du futur \\
+Batch Size & 64 & Taille des mini-lots pour la mise à jour \\
+Timesteps totaux & $1\,000\,000$ & Durée de l'entraînement \\
+Epsilon $\varepsilon$ (clip) & $0.2$ & Protection contre les mises à jour brutales \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{La Criminologie Spatiale et les \og Hot Spots\fg{}}
+
+\subsection{Qu'est-ce qu'un Hot Spot ?}
+
+Un \textbf{hot spot} est une zone géographique où la concentration d'incidents criminels est significativement plus élevée que la moyenne. La criminologie spatiale a démontré que~:
+
+\begin{itemize}
+    \item \textbf{2\% à 5\%} des segments de rue d'une ville peuvent représenter jusqu'à \textbf{50\%} de toute la criminalité.
+    \item Ces zones sont \textbf{stables dans le temps} : un hot spot d'aujourd'hui le sera probablement l'année prochaine.
+    \item La \textbf{présence visible} de patrouilles dans ces zones réduit significativement le taux de criminalité (\og effet dissuasif\fg{}).
+\end{itemize}
+
+\subsection{Application dans Ulinzi}
+
+Notre système intègre une base de données de hot spots. Chaque zone $H_i$ est définie par~:
+
+\begin{itemize}
+    \item Ses \textbf{coordonnées GPS} (latitude, longitude) dans Goma.
+    \item Son \textbf{poids de priorité} $P_i \in [0, 1]$ (mis à jour dynamiquement selon les rapports d'incidents).
+    \item Un \textbf{rayon d'influence} $r_i$ (le périmètre qui doit être couvert).
+\end{itemize}
+
+% ============================================================
+% CHAPITRE 3 : INSTALLATION DE L'ENVIRONNEMENT
+% ============================================================
+\chapter{Installation de l'Environnement de Développement}
+
+\section{Vue d'ensemble des outils à installer}
+
+\begin{attentionbox}
+Avant de commencer à coder, il faut installer et configurer correctement \textbf{tous les outils}. Une installation mal faite sera source de bugs difficiles à résoudre. Suis ces étapes dans l'ordre indiqué.
+\end{attentionbox}
+
+Voici la liste complète des outils nécessaires~:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Outil} & \textbf{Version} & \textbf{Rôle} & \textbf{Gratuit ?} \\ \midrule
+Python & 3.10+ & Langage principal & Oui \\
+SUMO & 1.18.0 & Simulateur de trafic & Oui \\
+Git & Dernière & Gestion de versions & Oui \\
+VS Code & Dernière & Éditeur de code & Oui \\
+Node.js & 18+ & Frontend Next.js & Oui \\
+PostgreSQL & 15+ & Base de données & Oui \\
+Postman & Dernière & Tester l'API & Oui \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Installation de Python}
+
+\subsection{Pourquoi Python ?}
+
+Python est le langage dominant en Intelligence Artificielle. Il dispose de~:
+\begin{itemize}
+    \item \textbf{Gymnasium} (anciennement OpenAI Gym) : pour créer des environnements RL standardisés.
+    \item \textbf{Stable-Baselines3} : la bibliothèque qui contient l'algorithme PPO prêt à l'emploi.
+    \item \textbf{TraCI} : l'interface Python pour contrôler SUMO.
+    \item \textbf{FastAPI} : pour créer rapidement le backend web.
+\end{itemize}
+
+\subsection{Étapes d'installation}
+
+\begin{etapebox}{1 --- Télécharger et installer Python}
+\begin{enumerate}
+    \item Va sur \url{https://www.python.org/downloads/}
+    \item Télécharge \textbf{Python 3.11} (stable et recommandée).
+    \item Pendant l'installation Windows~: \textbf{COCHE impérativement} la case \og Add Python to PATH\fg{}.
+    \item Vérifie l'installation en ouvrant un terminal et en tapant~:
+\begin{lstlisting}[language=bash]
+python --version
+# Résultat attendu : Python 3.11.x
+\end{lstlisting}
+\end{enumerate}
+\end{etapebox}
+
+\begin{etapebox}{2 --- Créer un environnement virtuel (très important !)}
+Un environnement virtuel isole les dépendances de ton projet des autres projets Python sur ta machine.
+\begin{lstlisting}[language=bash]
+# Se placer dans le dossier du projet
+cd D:\ULINZI_APP
+
+# Créer l'environnement virtuel
+python -m venv .venv
+
+# Activer l'environnement (Windows)
+.venv\Scripts\activate
+
+# Tu verras désormais (.venv) au début de chaque ligne de terminal
+# Cela signifie que l'environnement est actif
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{3 --- Installer les bibliothèques Python du projet}
+\begin{lstlisting}[language=bash]
+# S'assurer que pip (gestionnaire de paquets) est à jour
+python -m pip install --upgrade pip
+
+# Installer toutes les dépendances du projet
+pip install gymnasium stable-baselines3 fastapi uvicorn \
+            sqlalchemy psycopg2-binary python-dotenv \
+            numpy pandas matplotlib sumo-rl
+\end{lstlisting}
+\end{etapebox}
+
+\begin{attentionbox}
+Si tu vois l'erreur \texttt{pip: command not found}, cela signifie que Python n'est pas correctement ajouté au PATH. Réinstalle Python en cochant bien la case \og Add to PATH\fg{}.
+\end{attentionbox}
+
+\section{Installation de SUMO}
+
+\subsection{Qu'est-ce que SUMO exactement ?}
+
+\textbf{SUMO} (\textit{Simulation of Urban MObility}) est un simulateur de trafic routier \textbf{open source} développé par le centre de recherche DLR en Allemagne. Il permet de~:
+
+\begin{itemize}
+    \item Simuler le comportement de chaque véhicule individuellement (\og microscopique\fg{}).
+    \item Importer des cartes réelles depuis OpenStreetMap.
+    \item Contrôler la simulation depuis Python via \textbf{TraCI} (\textit{Traffic Control Interface}).
+    \item Visualiser la simulation en temps réel dans une interface graphique.
+\end{itemize}
+
+\begin{examplebox}{Pourquoi SUMO et pas Google Maps ?}
+Google Maps est une carte, pas un simulateur. SUMO crée un monde virtuel où des véhicules \textit{bougent}, \textit{s'arrêtent aux feux}, \textit{se gênent mutuellement}. C'est cet environnement dynamique qui permet à notre agent IA d'apprendre à naviguer.
+\end{examplebox}
+
+\subsection{Étapes d'installation de SUMO}
+
+\begin{etapebox}{4 --- Télécharger et installer SUMO}
+\begin{enumerate}
+    \item Va sur \url{https://sumo.dlr.de/docs/Downloads.php}
+    \item Télécharge la version \textbf{SUMO 1.18.0} pour Windows (fichier .msi).
+    \item Installe-le (accepte tous les paramètres par défaut).
+    \item Ajoute SUMO à la variable d'environnement \texttt{SUMO\_HOME}~:
+        \begin{itemize}
+            \item Panneau de configuration $\rightarrow$ Système $\rightarrow$ Variables d'environnement.
+            \item Nouvelle variable système~: \texttt{SUMO\_HOME} = \texttt{C:\textbackslash Program Files (x86)\textbackslash Eclipse\textbackslash Sumo}
+        \end{itemize}
+    \item Vérifie en tapant dans le terminal~:
+\begin{lstlisting}[language=bash]
+sumo --version
+# Résultat attendu : SUMO Version 1.18.0
+\end{lstlisting}
+\end{enumerate}
+\end{etapebox}
+
+\subsection{Les outils SUMO importants pour notre projet}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Outil} & \textbf{Commande} & \textbf{Usage dans Ulinzi} \\ \midrule
+SUMO GUI & \texttt{sumo-gui} & Visualiser la simulation graphiquement \\
+Netconvert & \texttt{netconvert} & Convertir la carte OSM en réseau SUMO \\
+RandomTrips & \texttt{randomTrips.py} & Générer un trafic ambiant aléatoire \\
+TraCI & \texttt{import traci} & Contrôler SUMO depuis Python \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Installation de Git et GitHub}
+
+\subsection{Pourquoi Git est indispensable ?}
+
+Git est un système de \textbf{contrôle de version}. Il permet de~:
+\begin{itemize}
+    \item Sauvegarder l'historique complet de toutes tes modifications.
+    \item Revenir à une version antérieure si tu fais une erreur.
+    \item Travailler en équipe sans conflits.
+    \item Héberger ton code sur \textbf{GitHub} pour que ton directeur puisse le consulter.
+\end{itemize}
+
+\begin{etapebox}{5 --- Installer Git et configurer GitHub}
+\begin{enumerate}
+    \item Télécharge Git~: \url{https://git-scm.com/download/win}
+    \item Installe avec tous les paramètres par défaut.
+    \item Configure ton identité~:
+\begin{lstlisting}[language=bash]
+git config --global user.name "MUGANGU MUGISHO Benjamin"
+git config --global user.email "ton.email@ulpgl.ac.cd"
+\end{lstlisting}
+    \item Crée un compte sur \url{https://github.com} si tu n'en as pas.
+    \item Crée un nouveau dépôt (repository) nommé \og ulinzi-patrol-rl\fg{}.
+\end{enumerate}
+\end{etapebox}
+
+\section{Structure du Projet sur ta Machine}
+
+\subsection{L'organisation des dossiers}
+
+Une bonne organisation est fondamentale. Voici la structure recommandée~:
+
+\begin{lstlisting}[language=bash]
+D:\ULINZI_APP\
+|
+|-- backend/                  # Serveur FastAPI (Python)
+|   |-- main.py               # Point d'entree de l'API
+|   |-- models.py             # Modeles de base de donnees
+|   |-- routes/               # Endpoints de l'API
+|   |   |-- patrols.py        # Routes pour les patrouilles
+|   |   |-- alerts.py         # Routes pour les alertes
+|   |-- database.py           # Connexion PostgreSQL
+|
+|-- rl_engine/                # Moteur d'Intelligence Artificielle
+|   |-- environment.py        # Classe UlinziPatrolEnv (Gymnasium)
+|   |-- train.py              # Script d'entrainement PPO
+|   |-- evaluate.py           # Script d'evaluation du modele
+|   |-- models/               # Modeles entraines (fichiers .zip)
+|
+|-- sumo/                     # Fichiers de simulation
+|   |-- goma.net.xml          # Reseau routier de Goma (genere)
+|   |-- goma.rou.xml          # Routes du trafic ambiant
+|   |-- goma.sumocfg          # Fichier de configuration SUMO
+|   |-- hotspots.json         # Coordonnees des zones a risque
+|
+|-- frontend/                 # Interface Web (Next.js)
+|   |-- pages/                # Pages de l'application
+|   |-- components/           # Composants reutilisables
+|   |-- public/               # Fichiers statiques
+|
+|-- docs/                     # Documentation
+|   |-- memoire/              # Fichiers LaTeX du memoire
+|       |-- main.tex          # Document principal
+|
+|-- .env                      # Variables d'environnement (secrets)
+|-- .gitignore                # Fichiers à ne pas envoyer sur GitHub
+|-- requirements.txt          # Dependances Python
+|-- README.md                 # Presentation du projet
+\end{lstlisting}
+
+\begin{etapebox}{6 --- Initialiser la structure du projet}
+\begin{lstlisting}[language=bash]
+# Se placer dans le dossier
+cd D:\ULINZI_APP
+
+# Créer tous les dossiers
+mkdir backend backend\routes rl_engine rl_engine\models ^
+      sumo frontend frontend\pages frontend\components docs ^
+      docs\memoire
+
+# Initialiser Git
+git init
+git remote add origin https://github.com/TONNOM/ulinzi-patrol-rl.git
+
+# Créer le .gitignore
+echo .venv/ > .gitignore
+echo __pycache__/ >> .gitignore
+echo *.pyc >> .gitignore
+echo .env >> .gitignore
+echo *.zip >> .gitignore
+
+# Premier commit
+git add .
+git commit -m "feat: initialisation de la structure du projet Ulinzi"
+git push -u origin main
+\end{lstlisting}
+\end{etapebox}
+
+% ============================================================
+% CHAPITRE 4 : OBTENIR LA CARTE DE GOMA POUR SUMO
+% ============================================================
+\chapter{Acquisition et Préparation de la Carte de Goma}
+
+\section{OpenStreetMap : la source des données}
+
+\subsection{Qu'est-ce qu'OpenStreetMap ?}
+
+\textbf{OpenStreetMap} (OSM) est l'équivalent du Wikipedia de la cartographie. C'est une carte du monde \textbf{libre et gratuite}, construite par des bénévoles. Pour Goma, les données OSM sont suffisamment complètes pour notre projet (rues, intersections, sens de circulation).
+
+\section{Étapes d'extraction de la carte}
+
+\begin{etapebox}{7 --- Télécharger la carte OSM de Goma}
+\begin{enumerate}
+    \item Va sur \url{https://www.openstreetmap.org}
+    \item Cherche \og Goma, Nord-Kivu, RDC\fg{} dans la barre de recherche.
+    \item Clique sur \textbf{Export} puis \textbf{Sélectionner manuellement}.
+    \item Dessine un rectangle englobant la zone de Goma que tu veux simuler.
+    \item Clique sur \textbf{Exporter} pour télécharger le fichier \texttt{map.osm}.
+    \item Renomme-le \texttt{goma.osm} et place-le dans \texttt{D:\textbackslash ULINZI\_APP\textbackslash sumo\textbackslash}.
+\end{enumerate}
+\end{etapebox}
+
+\begin{etapebox}{8 --- Convertir la carte OSM en réseau SUMO}
+SUMO ne lit pas directement les fichiers OSM. On doit les convertir avec \textbf{Netconvert}~:
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP\sumo
+
+netconvert --osm-files goma.osm ^
+           --output-file goma.net.xml ^
+           --geometry.remove ^
+           --roundabouts.guess ^
+           --ramps.guess ^
+           --junctions.join ^
+           --tls.guess-signals ^
+           --tls.discard-simple ^
+           --no-turnarounds.except-deadend
+\end{lstlisting}
+
+Après cette commande, le fichier \texttt{goma.net.xml} contiendra le réseau routier de Goma au format SUMO.
+\end{etapebox}
+
+\begin{etapebox}{9 --- Générer le trafic ambiant}
+Pour que la simulation soit réaliste, on ajoute des véhicules qui circulent normalement~:
+\begin{lstlisting}[language=bash]
+# Utiliser le script randomTrips.py fourni avec SUMO
+python "%SUMO_HOME%\tools\randomTrips.py" ^
+       -n goma.net.xml ^
+       -o goma.trips.xml ^
+       -e 3600 ^
+       --period 2 ^
+       --min-distance 500
+
+# Convertir les trips en routes
+duarouter --net-file goma.net.xml ^
+          --trip-files goma.trips.xml ^
+          --output-file goma.rou.xml ^
+          --ignore-errors
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{10 --- Créer le fichier de configuration SUMO}
+Crée le fichier \texttt{goma.sumocfg} avec ce contenu~:
+\begin{lstlisting}[language=xml]
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="goma.net.xml"/>
+        <route-files value="goma.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="1"/>
+    </time>
+    <output>
+        <summary-output value="goma_summary.xml"/>
+    </output>
+</configuration>
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{11 --- Tester la simulation SUMO}
+\begin{lstlisting}[language=bash]
+# Ouvrir la simulation dans l'interface graphique
+sumo-gui -c goma.sumocfg
+
+# Tu devrais voir la carte de Goma avec des voitures qui circulent
+\end{lstlisting}
+\end{etapebox}
+
+% ============================================================
+% CHAPITRE 5 : CONCEPTION DU MDP POUR NOTRE PROJET
+% ============================================================
+\chapter{Conception Détaillée du Système Ulinzi}
+
+\section{Définir les Hot Spots de Goma}
+
+\subsection{Étape de préparation des données}
+
+Avant de coder quoi que ce soit, nous devons définir les zones à risque. Dans un projet réel, ces données viendraient des rapports de police. Dans notre implémentation (preuve de concept), nous utilisons des zones définies manuellement.
+
+\begin{etapebox}{12 --- Créer le fichier des Hot Spots}
+Crée le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash sumo\textbackslash hotspots.json}~:
+\begin{lstlisting}[language=Python]
+{
+    "hotspots": [
+        {
+            "id": "hs_01",
+            "nom": "Marche Central de Goma",
+            "latitude": -1.6758,
+            "longitude": 29.2285,
+            "priorite": 0.95,
+            "rayon_metres": 200
+        },
+        {
+            "id": "hs_02",
+            "nom": "Quartier Himbi",
+            "latitude": -1.6612,
+            "longitude": 29.2311,
+            "priorite": 0.80,
+            "rayon_metres": 300
+        },
+        {
+            "id": "hs_03",
+            "nom": "Rond-point Volcan",
+            "latitude": -1.6823,
+            "longitude": 29.2201,
+            "priorite": 0.75,
+            "rayon_metres": 150
+        },
+        {
+            "id": "hs_04",
+            "nom": "Avenue Kitumaini",
+            "latitude": -1.6690,
+            "longitude": 29.2350,
+            "priorite": 0.70,
+            "rayon_metres": 250
+        }
+    ]
+}
+\end{lstlisting}
+\end{etapebox}
+
+\section{Conception de l'environnement Gymnasium}
+
+\subsection{Pourquoi Gymnasium ?}
+
+\textbf{Gymnasium} (anciennement OpenAI Gym) est une bibliothèque Python qui définit un \textbf{contrat standard} pour les environnements de RL. En héritant de \texttt{gym.Env}, notre classe \texttt{UlinziPatrolEnv} est automatiquement compatible avec \textbf{tous} les algorithmes de Stable-Baselines3, y compris PPO.
+
+\subsection{Les méthodes obligatoires à implémenter}
+
+Tout environnement Gymnasium doit implémenter 4 méthodes~:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Méthode} & \textbf{Rôle} & \textbf{Retourne} \\ \midrule
+\texttt{\_\_init\_\_()} & Initialiser l'environnement & Rien \\
+\texttt{reset()} & Réinitialiser pour un nouvel épisode & État initial $s_0$ \\
+\texttt{step(action)} & Exécuter une action & $s_{t+1}$, $r_t$, \texttt{done}, \texttt{info} \\
+\texttt{render()} & Afficher l'état actuel & Image ou texte \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{etapebox}{13 --- Créer la structure de base de l'environnement}
+Crée le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash rl\_engine\textbackslash environment.py}~:
+\begin{lstlisting}[language=Python]
+import gymnasium as gym
+import numpy as np
+import traci
+import json
+import os
+from gymnasium import spaces
+
+class UlinziPatrolEnv(gym.Env):
+    """
+    Environnement de patrouille urbaine pour Goma.
+    
+    Cet environnement simule le déplacement d'un véhicule de
+    patrouille dans le réseau routier de Goma, modélisé dans SUMO.
+    L'objectif est de maximiser la couverture des hot spots tout
+    en minimisant le temps de réponse aux alertes.
+    """
+    
+    metadata = {"render_modes": ["human", "rgb_array"]}
+    
+    def __init__(self, sumo_cfg_path, hotspots_path, render_mode=None):
+        """
+        Paramètres
+        ----------
+        sumo_cfg_path : str
+            Chemin vers le fichier .sumocfg de Goma
+        hotspots_path : str
+            Chemin vers le fichier JSON des hot spots
+        render_mode : str ou None
+            Mode d'affichage ('human' pour GUI, None pour headless)
+        """
+        super().__init__()
+        
+        self.sumo_cfg = sumo_cfg_path
+        self.render_mode = render_mode
+        
+        # Charger les hot spots
+        with open(hotspots_path, 'r') as f:
+            data = json.load(f)
+        self.hotspots = data['hotspots']
+        self.n_hotspots = len(self.hotspots)
+        
+        # ID du véhicule de patrouille dans SUMO
+        self.patrol_id = "patrol_01"
+        
+        # Compteurs de visites par hot spot
+        self.last_visit_time = np.zeros(self.n_hotspots)
+        
+        # Alerte active (None si aucune)
+        self.emergency = None
+        
+        # Timestep courant
+        self.current_step = 0
+        self.max_steps = 3600  # 1h de simulation
+        
+        # === Définir l'espace d'OBSERVATION (état) ===
+        # Format : [pos_x, pos_y, vitesse, h1_prio, h1_temps,
+        #           h2_prio, h2_temps, ..., alertX, alertY]
+        obs_size = 3 + (self.n_hotspots * 2) + 2
+        self.observation_space = spaces.Box(
+            low=-np.inf, 
+            high=np.inf,
+            shape=(obs_size,),
+            dtype=np.float32
+        )
+        
+        # === Définir l'espace d'ACTIONS ===
+        # Sera mis à jour après chargement du réseau SUMO
+        # Pour l'instant : placeholder
+        self.action_space = spaces.Discrete(4)
+        
+        # Connexion SUMO (initialisée dans reset())
+        self.sumo_started = False
+    
+    def reset(self, seed=None, options=None):
+        """
+        Réinitialiser la simulation pour un nouvel épisode.
+        Retourne l'état initial.
+        """
+        super().reset(seed=seed)
+        
+        # Fermer SUMO si déjà ouvert
+        if self.sumo_started:
+            traci.close()
+            self.sumo_started = False
+        
+        # Démarrer SUMO
+        sumo_binary = "sumo-gui" if self.render_mode == "human" else "sumo"
+        traci.start([sumo_binary, "-c", self.sumo_cfg,
+                     "--no-warnings", "true"])
+        self.sumo_started = True
+        
+        # Avancer d'un pas pour initialiser
+        traci.simulationStep()
+        
+        # Ajouter le véhicule de patrouille
+        # (on suppose qu'il est défini dans le fichier .rou.xml)
+        
+        # Réinitialiser les compteurs
+        self.last_visit_time = np.zeros(self.n_hotspots)
+        self.emergency = None
+        self.current_step = 0
+        
+        # Retourner l'état initial
+        observation = self._get_observation()
+        info = {}
+        return observation, info
+    
+    def step(self, action):
+        """
+        Exécuter l'action choisie par l'agent PPO.
+        
+        Paramètres
+        ----------
+        action : int
+            L'index de la prochaine arête (segment de rue) à emprunter
+        
+        Retourne
+        --------
+        observation : np.array
+            Le nouvel état de l'environnement
+        reward : float
+            La récompense obtenue pour cette action
+        terminated : bool
+            True si l'épisode est terminé (accident, fin de simulation)
+        truncated : bool
+            True si la limite de temps est atteinte
+        info : dict
+            Informations supplémentaires pour le débogage
+        """
+        self.current_step += 1
+        
+        # --- Appliquer l'action dans SUMO ---
+        # (L'action est traduite en changement d'itinéraire)
+        # Code détaillé dans la Partie 2 du guide
+        
+        # --- Avancer la simulation ---
+        traci.simulationStep()
+        
+        # --- Calculer la récompense ---
+        reward = self._compute_reward()
+        
+        # --- Observer le nouvel état ---
+        observation = self._get_observation()
+        
+        # --- Vérifier si l'épisode est terminé ---
+        terminated = False  # Accident ou sortie de la carte
+        truncated = (self.current_step >= self.max_steps)
+        
+        info = {
+            "step": self.current_step,
+            "reward": reward,
+            "emergency_active": self.emergency is not None
+        }
+        
+        return observation, reward, terminated, truncated, info
+    
+    def _get_observation(self):
+        """
+        Construire le vecteur d'état $s_t$.
+        """
+        try:
+            x, y = traci.vehicle.getPosition(self.patrol_id)
+            speed = traci.vehicle.getSpeed(self.patrol_id)
+        except traci.exceptions.TraCIException:
+            x, y, speed = 0.0, 0.0, 0.0
+        
+        # Construire le vecteur d'observation
+        obs = [x / 10000, y / 10000, speed / 30]
+        
+        # Ajouter l'info sur chaque hot spot
+        for i, hs in enumerate(self.hotspots):
+            priorite = hs["priorite"]
+            temps_depuis_visite = min(self.last_visit_time[i] / 3600, 1.0)
+            obs.extend([priorite, temps_depuis_visite])
+        
+        # Ajouter l'info sur l'alerte (0,0 si aucune)
+        if self.emergency:
+            obs.extend([self.emergency["x"] / 10000,
+                        self.emergency["y"] / 10000])
+        else:
+            obs.extend([0.0, 0.0])
+        
+        return np.array(obs, dtype=np.float32)
+    
+    def _compute_reward(self):
+        """
+        Calculer la récompense $r_t = alpha * R_cov
+                                      + beta * R_dist
+                                      - lambda * R_pen
+        """
+        alpha, beta, lam = 1.0, 2.0, 0.5
+        reward = 0.0
+        
+        try:
+            x, y = traci.vehicle.getPosition(self.patrol_id)
+        except traci.exceptions.TraCIException:
+            return 0.0
+        
+        # R_cov : récompense de couverture des hot spots
+        r_cov = 0.0
+        for i, hs in enumerate(self.hotspots):
+            # (Conversion lat/lon -> x,y SUMO faite au reset)
+            dist = self._distance(x, y, hs.get("sumo_x", 0),
+                                         hs.get("sumo_y", 0))
+            if dist < hs["rayon_metres"]:
+                r_cov += hs["priorite"] * 10.0
+                self.last_visit_time[i] = 0  # Visite comptée
+            else:
+                self.last_visit_time[i] += 1  # Temps sans visite
+        
+        # R_dist : récompense de proximité d'alerte
+        r_dist = 0.0
+        if self.emergency:
+            dist_alerte = self._distance(x, y, self.emergency["x"],
+                                                self.emergency["y"])
+            r_dist = 1.0 / (dist_alerte + 1)
+        
+        # R_pen : pénalité de redondance
+        r_pen = 0.0
+        # Pénaliser si on revisite trop vite (last_visit_time proche de 0)
+        for i, lv in enumerate(self.last_visit_time):
+            if 0 < lv < 60:  # Visite il y a moins de 60 secondes
+                r_pen += 2.0
+        
+        reward = alpha * r_cov + beta * r_dist - lam * r_pen
+        return reward
+    
+    def _distance(self, x1, y1, x2, y2):
+        """Distance euclidienne entre deux points en mètres (approx.)."""
+        return np.sqrt((x1 - x2)**2 + (y1 - y2)**2)
+    
+    def close(self):
+        """Fermer proprement la connexion SUMO."""
+        if self.sumo_started:
+            traci.close()
+            self.sumo_started = False
+\end{lstlisting}
+\end{etapebox}
+
+\begin{attentionbox}
+La méthode \texttt{\_compute\_reward()} est le \textbf{c\oe ur} de ton projet. Elle détermine ce que l'agent apprend. Si elle est mal codée~:
+\begin{itemize}
+    \item L'agent apprendra de mauvaises habitudes.
+    \item L'entraînement divergera (les récompenses augmentent indéfiniment).
+    \item Le modèle final sera inutilisable.
+\end{itemize}
+Teste-la \textbf{manuellement} avant de commencer l'entraînement~: appelle-la avec des états connus et vérifie que les récompenses ont du sens.
+\end{attentionbox}
+
+% ============================================================
+% CONCLUSION PARTIE 1
+% ============================================================
+\chapter*{Conclusion de la Partie 1 et Suite}
+\addcontentsline{toc}{chapter}{Conclusion de la Partie 1 et Suite}
+
+Tu as maintenant~:
+
+\begin{itemize}
+    \item[\checkmark] \textbf{Compris} le problème concret à résoudre à Goma.
+    \item[\checkmark] \textbf{Maîtrisé} les concepts théoriques~: RL, MDP, PPO, Hot Spots.
+    \item[\checkmark] \textbf{Installé} tout l'environnement de développement.
+    \item[\checkmark] \textbf{Préparé} la carte de Goma dans SUMO.
+    \item[\checkmark] \textbf{Conçu} la structure de l'environnement Gymnasium.
+\end{itemize}
+
+\medskip
+\textbf{La Partie 2 couvrira}~:
+
+\begin{enumerate}
+    \item L'implémentation complète de \texttt{UlinziPatrolEnv} (gestion des actions, des arêtes du graphe).
+    \item Le script d'entraînement PPO avec Stable-Baselines3.
+    \item La courbe de convergence et les métriques de performance.
+    \item Le développement du backend FastAPI (routes, modèles de données, connexion PostgreSQL).
+    \item L'interface Next.js avec la carte Leaflet.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!80!black, title=\textbf{Checklist avant de passer à la Partie 2}]
+\begin{itemize}
+    \item[$\square$] Python 3.11 installé et fonctionnel.
+    \item[$\square$] SUMO 1.18.0 installé et variable \texttt{SUMO\_HOME} configurée.
+    \item[$\square$] Dépôt GitHub créé et premier commit effectué.
+    \item[$\square$] Fichier \texttt{goma.net.xml} généré depuis la carte OSM.
+    \item[$\square$] Fichier \texttt{hotspots.json} créé avec au moins 3 zones.
+    \item[$\square$] Structure de dossiers créée.
+    \item[$\square$] Fichier \texttt{environment.py} créé (même sans l'avoir tout compris encore).
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

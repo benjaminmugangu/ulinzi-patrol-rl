@@ -1,0 +1,50 @@
+# Environnements Python et caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Variables d'environnement et secrets
+.env
+.env.local
+.env.*.local
+
+# Modèles entraînés, logs volumineux et sorties brutes de simulation
+rl_engine/models/*.zip
+rl_engine/logs/
+runs/
+sumo/*summary*.xml
+sumo/*.log
+*.tfevents*
+
+# Frontend Node.js / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# LaTeX fichiers auxiliaires
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Documents internes (non destinés à être publiés sur GitHub)
+doc/research/RESEARCH_LOG.md
+
+# OS et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

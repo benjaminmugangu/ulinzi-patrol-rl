@@ -1,0 +1,1735 @@
+% ============================================================
+%  GUIDE TECHNIQUE COMPLET — PARTIE 2
+%  Projet : Ulinzi — Optimisation des Patrouilles de Sécurité
+%  Auteur : MUGANGU MUGISHO Benjamin — ULPGL Goma
+%  Préparé par : Antigravity (mentor technique)
+% ============================================================
+
+\documentclass[12pt,a4paper]{report}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\setlength{\headheight}{15.6pt}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{mdframed}
+\usetikzlibrary{shapes,arrows,positioning}
+\tcbuselibrary{skins,breakable}
+
+% --- Couleurs ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{infobox}{rgb}{0.9,0.95,1.0}
+\definecolor{warnbox}{rgb}{1.0,0.95,0.85}
+\definecolor{tipbox}{rgb}{0.9,1.0,0.9}
+
+% --- Style Code ---
+\lstset{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    tabsize=2,
+    frame=single,
+    extendedchars=true,
+    literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+             {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {Ë}{{\"E}}1
+             {à}{{\`a}}1 {â}{{\^a}}1 {ä}{{\"a}}1 {À}{{\`A}}1
+             {ô}{{\^o}}1 {ö}{{\"o}}1 {Ô}{{\^O}}1 {Ö}{{\"O}}1
+             {î}{{\^i}}1 {ï}{{\"i}}1 {Î}{{\^I}}1 {Ï}{{\"I}}1
+             {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1 {Ù}{{\`U}}1
+             {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+             {œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1
+             {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1
+             {…}{{\dots}}1 {–}{{\endash}}1 {—}{{\emdash}}1
+}
+
+% --- Boîtes pédagogiques ---
+\newtcolorbox{definitionbox}[1]{
+    colback=infobox, colframe=blue!60!black,
+    title=\textbf{Définition~: #1}, fonttitle=\bfseries, breakable
+}
+\newtcolorbox{etapebox}[1]{
+    colback=tipbox, colframe=green!50!black,
+    title=\textbf{Étape~: #1}, fonttitle=\bfseries, breakable
+}
+\newtcolorbox{attentionbox}{
+    colback=warnbox, colframe=orange!80!black,
+    title=\textbf{Attention}, fonttitle=\bfseries, breakable
+}
+\newtcolorbox{examplebox}[1]{
+    colback=gray!8, colframe=gray!60,
+    title=\textbf{Exemple concret~: #1}, fonttitle=\bfseries, breakable
+}
+\newtcolorbox{conceptbox}[1]{
+    colback=purple!5, colframe=purple!60!black,
+    title=\textbf{Concept clé~: #1}, fonttitle=\bfseries, breakable
+}
+
+% --- En-têtes ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Titres ---
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\huge\color{blue!70!black}}
+  {\filleft\Large Partie 2 --- Chapitre \thechapter}
+  {1ex}
+  {\titlerule[2pt]\vspace{2ex}\filright}
+  [\vspace{2ex}\titlerule]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{blue!60!black}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{black}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{gray!50!black}}{\thesubsubsection}{1em}{}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{2cm}
+        {\Huge \textbf{Guide Technique Complet}}\\[0.5cm]
+        {\Large Partie 2 --- Implémentation, Entraînement et Plateforme Web}\\[1cm]
+        \rule{\linewidth}{1mm}\\[0.5cm]
+        {\huge \textbf{ULINZI}}\\[0.3cm]
+        {\large Optimisation des Patrouilles de Sécurité Urbaine\\
+        via l'Apprentissage par Renforcement}\\[0.5cm]
+        \rule{\linewidth}{1mm}\\[1cm]
+        {\large Projet de mémoire de~: \textbf{MUGANGU MUGISHO Benjamin}\\
+        Université Libre des Pays des Grands Lacs --- Goma\\
+        Master en Génie Informatique}\\[1.5cm]
+        {\normalsize \emph{``Coder, c'est comme construire une maison~:\\
+        on pose les fondations avant le toit.''}}\\[2cm]
+        {\large \textbf{Année Académique 2025--2026}}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+% RAPPEL PARTIE 1
+% ============================================================
+\chapter*{Rappel de la Partie 1 et Plan de la Partie 2}
+\addcontentsline{toc}{chapter}{Rappel et Plan de la Partie 2}
+
+\section*{Ce que tu as réalisé dans la Partie 1}
+\begin{itemize}
+    \item[\checkmark] Compris le problème de sécurité à Goma et la solution Ulinzi.
+    \item[\checkmark] Maîtrisé les concepts~: RL, MDP, PPO, Hot Spots, Équation de Bellman.
+    \item[\checkmark] Installé Python, SUMO, Git et tous les outils.
+    \item[\checkmark] Généré la carte de Goma dans SUMO depuis OpenStreetMap.
+    \item[\checkmark] Créé la structure squelette de \texttt{UlinziPatrolEnv}.
+\end{itemize}
+
+\section*{Ce que tu vas réaliser dans la Partie 2}
+
+\begin{enumerate}
+    \item \textbf{Chapitre 1} : Compléter l'environnement RL (espace d'actions basé sur le graphe routier).
+    \item \textbf{Chapitre 2} : Script d'entraînement PPO complet avec Stable-Baselines3.
+    \item \textbf{Chapitre 3} : Backend FastAPI (API REST, base de données PostgreSQL).
+    \item \textbf{Chapitre 4} : Frontend Next.js avec la carte Leaflet interactive.
+    \item \textbf{Chapitre 5} : Connexion de tous les composants et tests d'intégration.
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+% CHAPITRE 1 : COMPLÉTER L'ENVIRONNEMENT RL
+% ============================================================
+\chapter{Compléter l'Environnement de Patrouille (RL)}
+
+\section{Le problème de l'espace d'actions dans un graphe routier}
+
+\subsection{Rappel du défi technique}
+
+Dans la Partie~1, nous avons défini l'espace d'actions comme \texttt{spaces.Discrete(4)} (4 directions). Mais en réalité, le réseau routier de Goma est un \textbf{graphe} où chaque intersection peut avoir 2, 3, 4 ou même 5 routes possibles. L'espace d'actions doit donc être \textbf{adaptatif}.
+
+\begin{definitionbox}{Graphe routier en RL}
+Le réseau routier est un graphe orienté $G = (V, E)$ où~:
+\begin{itemize}
+    \item $V$ =~ensemble des \textbf{intersections} (nœuds/jonctions SUMO).
+    \item $E$ =~ensemble des \textbf{segments de rue} (arêtes/edges SUMO).
+    \item À chaque intersection, l'agent choisit \textbf{quelle arête sortante emprunter}.
+\end{itemize}
+La taille de l'espace d'actions dépend du nombre d'arêtes dans le réseau.
+\end{definitionbox}
+
+\subsection{Stratégie retenue : ID d'arête globale}
+
+Nous définissons l'espace d'actions comme l'ensemble de \textbf{toutes les arêtes du réseau}. L'agent choisit la prochaine arête destination. Si le choix est géographiquement impossible (arête non connectée à la position actuelle), on le remplace par l'arête la plus proche valide.
+
+\begin{attentionbox}
+C'est une simplification pédagogique. Dans un projet avancé, on utiliserait un \textit{action masking} pour ne proposer que les arêtes réellement accessibles depuis la position courante.
+\end{attentionbox}
+
+\section{Implémentation complète de l'espace d'actions TraCI}
+
+\begin{etapebox}{14 --- Récupérer la liste des arêtes du réseau SUMO}
+
+Dans SUMO, chaque segment de rue a un \textbf{identifiant unique} appelé \texttt{edge ID}. La bibliothèque TraCI permet de les récupérer~:
+
+\begin{lstlisting}[language=Python, caption=Récupération des arêtes valides depuis TraCI]
+import traci
+
+# Démarrer SUMO en mode headless (sans interface graphique)
+traci.start(["sumo", "-c", "sumo/goma.sumocfg", "--no-warnings"])
+traci.simulationStep()
+
+# Récupérer TOUTES les arêtes du réseau
+all_edges = traci.edge.getIDList()
+
+# Filtrer : garder seulement les arêtes normales
+# (exclure les arêtes internes "-" et de connexion ":")
+valid_edges = [e for e in all_edges
+               if not e.startswith(':') and not e.startswith('-')]
+
+print(f"Nombre d'arêtes valides : {len(valid_edges)}")
+# Ex : Nombre d'arêtes valides : 847
+
+traci.close()
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{15 --- Mettre à jour la classe \texttt{UlinziPatrolEnv} avec le vrai espace d'actions}
+
+Remplace le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash rl\_engine\textbackslash environment.py} par la version complète~:
+
+\begin{lstlisting}[language=Python, caption=environment.py --- Version complète et finale]
+import gymnasium as gym
+import numpy as np
+import traci
+import json
+import math
+import os
+from gymnasium import spaces
+
+
+class UlinziPatrolEnv(gym.Env):
+    """
+    Environnement Gymnasium pour l'optimisation des patrouilles
+    de sécurité urbaine dans la ville de Goma (SUMO simulation).
+
+    Basé sur le formalisme MDP :
+        - État s_t : position, vitesse, hot spots, alertes
+        - Action a_t : prochain segment de rue à emprunter
+        - Récompense r_t : couverture + réactivité - pénalités
+    """
+
+    metadata = {"render_modes": ["human", "rgb_array"]}
+
+    def __init__(self, sumo_cfg_path, hotspots_path,
+                 render_mode=None, max_steps=3600):
+        super().__init__()
+
+        self.sumo_cfg    = sumo_cfg_path
+        self.hotspots_path = hotspots_path
+        self.render_mode = render_mode
+        self.max_steps   = max_steps
+        self.patrol_id   = "patrol_vehicle"
+
+        # === Charger les hot spots ===
+        with open(hotspots_path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        self.hotspots = data['hotspots']
+        self.n_hotspots = len(self.hotspots)
+
+        # === Pré-charger la liste des arêtes (nécessite SUMO) ===
+        self.valid_edges = self._load_edges()
+        self.n_edges = len(self.valid_edges)
+        # Mapping index <-> edge_id
+        self.idx2edge = {i: e for i, e in enumerate(self.valid_edges)}
+        self.edge2idx = {e: i for i, e in enumerate(self.valid_edges)}
+
+        # === Espace d'observations ===
+        # [norm_x, norm_y, norm_speed,
+        #  hs1_priorite, hs1_temps_visite, ..., hsN_priorite, hsN_temps,
+        #  alerte_active, alerte_norm_x, alerte_norm_y]
+        obs_dim = 3 + (self.n_hotspots * 2) + 3
+        self.observation_space = spaces.Box(
+            low=-1.0, high=1.0,
+            shape=(obs_dim,),
+            dtype=np.float32
+        )
+
+        # === Espace d'actions : choisir une arête du réseau ===
+        self.action_space = spaces.Discrete(self.n_edges)
+
+        # === Variables internes ===
+        self.current_step   = 0
+        self.last_visit     = np.zeros(self.n_hotspots)
+        self.emergency      = None
+        self.sumo_started   = False
+        self.sumo_bounds    = None   # (min_x, min_y, max_x, max_y)
+
+        # Hyperparamètres de la récompense
+        self.alpha = 1.0   # Poids couverture hot spots
+        self.beta  = 2.5   # Poids réactivité alerte
+        self.lam   = 0.3   # Poids pénalité redondance
+
+    # ----------------------------------------------------------
+    # MÉTHODES GYMNASIUM OBLIGATOIRES
+    # ----------------------------------------------------------
+
+    def reset(self, seed=None, options=None):
+        """Réinitialise la simulation. Appelé au début de chaque épisode."""
+        super().reset(seed=seed)
+
+        if self.sumo_started:
+            traci.close()
+            self.sumo_started = False
+
+        # Choisir le binaire selon le mode d'affichage
+        binary = "sumo-gui" if self.render_mode == "human" else "sumo"
+        traci.start([binary, "-c", self.sumo_cfg,
+                     "--no-warnings", "--no-step-log",
+                     "--time-to-teleport", "-1"])
+        self.sumo_started = True
+
+        # Récupérer les limites du réseau pour normalisation
+        bounds = traci.simulation.getNetBoundary()
+        self.sumo_bounds = {
+            "min_x": bounds[0][0], "min_y": bounds[0][1],
+            "max_x": bounds[1][0], "max_y": bounds[1][1]
+        }
+
+        # Faire avancer la simulation d'un pas
+        traci.simulationStep()
+
+        # Ajouter le véhicule de patrouille au début d'une arête aléatoire
+        start_edge = self.valid_edges[
+            self.np_random.integers(0, len(self.valid_edges))
+        ]
+        traci.vehicle.add(
+            vehID=self.patrol_id,
+            routeID="",
+            typeID="DEFAULT_VEHTYPE",
+            depart="now",
+            departLane="best",
+            departPos="base",
+            departSpeed="0",
+        )
+        traci.vehicle.setRoute(self.patrol_id, [start_edge])
+        traci.simulationStep()
+
+        # Réinitialiser les compteurs
+        self.current_step = 0
+        self.last_visit   = np.zeros(self.n_hotspots)
+        self.emergency    = None
+
+        return self._get_observation(), {}
+
+    def step(self, action):
+        """
+        Exécute l'action choisie par PPO et retourne
+        (observation, récompense, terminé, tronqué, infos).
+        """
+        self.current_step += 1
+
+        # --- Appliquer l'action ---
+        self._apply_action(action)
+
+        # --- Avancer la simulation d'1 seconde ---
+        traci.simulationStep()
+
+        # --- Simuler une alerte aléatoire (5% de chance chaque step) ---
+        if self.emergency is None and self.np_random.random() < 0.05:
+            self._spawn_emergency()
+
+        # --- Calculer la récompense ---
+        reward = self._compute_reward()
+
+        # --- Obtenir l'observation ---
+        observation = self._get_observation()
+
+        # --- Vérifier si l'épisode est terminé ---
+        terminated = self._check_terminated()
+        truncated  = (self.current_step >= self.max_steps)
+
+        info = {
+            "step":          self.current_step,
+            "reward":        reward,
+            "emergency":     self.emergency is not None,
+        }
+
+        return observation, reward, terminated, truncated, info
+
+    def render(self):
+        """Rien à faire : SUMO-GUI s'affiche automatiquement."""
+        pass
+
+    def close(self):
+        """Ferme proprement la connexion SUMO."""
+        if self.sumo_started:
+            traci.close()
+            self.sumo_started = False
+
+    # ----------------------------------------------------------
+    # MÉTHODES INTERNES (PRIVÉES)
+    # ----------------------------------------------------------
+
+    def _load_edges(self):
+        """
+        Démarre SUMO brièvement pour récupérer la liste des arêtes,
+        puis le ferme. Appelé UNE SEULE FOIS dans __init__.
+        """
+        traci.start(["sumo", "-c", self.sumo_cfg,
+                     "--no-warnings", "--no-step-log"])
+        traci.simulationStep()
+        all_edges = traci.edge.getIDList()
+        valid = [e for e in all_edges
+                 if not e.startswith(':') and not e.startswith('-')]
+        traci.close()
+        return sorted(valid)
+
+    def _apply_action(self, action):
+        """
+        Traduit l'indice d'action en commande de routage SUMO.
+        Si le véhicule ne peut pas atteindre l'arête cible directement,
+        SUMO calcule automatiquement le chemin le plus court.
+        """
+        target_edge = self.idx2edge[int(action)]
+        try:
+            # Demander à SUMO de router vers cette arête
+            traci.vehicle.changeTarget(self.patrol_id, target_edge)
+        except traci.exceptions.TraCIException:
+            # Si l'arête est invalide, on ne change pas d'itinéraire
+            pass
+
+    def _get_observation(self):
+        """Construit le vecteur d'état s_t normalisé entre [-1, 1]."""
+        try:
+            x, y  = traci.vehicle.getPosition(self.patrol_id)
+            speed = traci.vehicle.getSpeed(self.patrol_id)
+            valid = True
+        except traci.exceptions.TraCIException:
+            x, y, speed = 0.0, 0.0, 0.0
+            valid = False
+
+        # Normaliser la position dans [0, 1]
+        bx = self.sumo_bounds
+        if bx and valid:
+            norm_x = (x - bx["min_x"]) / (bx["max_x"] - bx["min_x"] + 1e-9)
+            norm_y = (y - bx["min_y"]) / (bx["max_y"] - bx["min_y"] + 1e-9)
+        else:
+            norm_x, norm_y = 0.0, 0.0
+
+        norm_speed = min(speed / 50.0, 1.0)  # Vitesse max supposée 50 km/h
+
+        obs = [norm_x, norm_y, norm_speed]
+
+        # Informations sur chaque hot spot
+        for i, hs in enumerate(self.hotspots):
+            priorite = float(hs["priorite"])
+            # Normaliser le temps sans visite (max 30 minutes = 1800 secondes)
+            temps_norm = min(self.last_visit[i] / 1800.0, 1.0)
+            obs.extend([priorite, temps_norm])
+            self.last_visit[i] += 1  # Incrémenter le compteur
+
+        # Informations sur l'alerte
+        if self.emergency and bx:
+            alerte_active = 1.0
+            ex = (self.emergency["x"] - bx["min_x"]) / (
+                  bx["max_x"] - bx["min_x"] + 1e-9)
+            ey = (self.emergency["y"] - bx["min_y"]) / (
+                  bx["max_y"] - bx["min_y"] + 1e-9)
+        else:
+            alerte_active, ex, ey = 0.0, 0.0, 0.0
+
+        obs.extend([alerte_active, ex, ey])
+
+        return np.clip(np.array(obs, dtype=np.float32), -1.0, 1.0)
+
+    def _compute_reward(self):
+        """
+        Calcule r_t = alpha*R_cov + beta*R_dist - lambda*R_pen.
+        """
+        try:
+            x, y = traci.vehicle.getPosition(self.patrol_id)
+        except traci.exceptions.TraCIException:
+            return -0.1  # Petite pénalité si le véhicule est sorti
+
+        reward = 0.0
+
+        # --- R_cov : visiter les hot spots ---
+        for i, hs in enumerate(self.hotspots):
+            hs_x = hs.get("sumo_x", 0.0)
+            hs_y = hs.get("sumo_y", 0.0)
+            dist = math.dist((x, y), (hs_x, hs_y))
+            if dist < hs["rayon_metres"]:
+                # Bonus proportionnel à la priorité
+                reward += self.alpha * hs["priorite"] * 10.0
+                self.last_visit[i] = 0   # Réinitialiser le compteur
+
+        # --- R_dist : se rapprocher de l'alerte ---
+        if self.emergency:
+            dist_alerte = math.dist((x, y),
+                                    (self.emergency["x"], self.emergency["y"]))
+            reward += self.beta * (1.0 / (dist_alerte / 100.0 + 1.0))
+            # Effacer l'alerte si on arrive dessus (< 50m)
+            if dist_alerte < 50:
+                reward += 20.0  # Gros bonus pour avoir répondu à l'alerte
+                self.emergency = None
+
+        # --- R_pen : pénaliser la redondance ---
+        for i, lv in enumerate(self.last_visit):
+            # Si on vient de visiter la zone il y a moins de 120 secondes
+            if 1 <= lv < 120:
+                pass   # Normal, pas de pénalité
+            # Si on y retourne immédiatement (< 30s = overdose)
+            if 1 <= lv < 30:
+                reward -= self.lam * 5.0
+
+        # Petite punition à chaque step pour encourager l'efficacité
+        reward -= 0.01
+
+        return float(reward)
+
+    def _spawn_emergency(self):
+        """Génère une alerte à une position aléatoire dans le réseau."""
+        idx = self.np_random.integers(0, self.n_hotspots)
+        hs  = self.hotspots[idx]
+        # Ajouter du bruit autour du hot spot
+        noise_x = self.np_random.uniform(-100, 100)
+        noise_y = self.np_random.uniform(-100, 100)
+        self.emergency = {
+            "x": hs.get("sumo_x", 0.0) + noise_x,
+            "y": hs.get("sumo_y", 0.0) + noise_y,
+            "type": "vol",
+            "priorite": "haute"
+        }
+
+    def _check_terminated(self):
+        """Vérifie si le véhicule a quitté la simulation."""
+        return self.patrol_id not in traci.vehicle.getIDList()
+\end{lstlisting}
+\end{etapebox}
+
+\section{Convertir les coordonnées GPS des Hot Spots en coordonnées SUMO}
+
+\begin{conceptbox}{GPS vs SUMO}
+SUMO utilise ses propres coordonnées métriques $(x, y)$ en mètres, différentes du GPS (latitude, longitude). Il faut convertir avant d'utiliser les hot spots dans l'environnement.
+\end{conceptbox}
+
+\begin{etapebox}{16 --- Script de conversion GPS vers SUMO}
+
+Crée le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash sumo\textbackslash convert\_hotspots.py}~:
+
+\begin{lstlisting}[language=Python, caption=Conversion des coordonnées GPS en coordonnées SUMO]
+"""
+Ce script convertit les coordonnées GPS (lat/lon) des hot spots
+en coordonnées SUMO (x, y métriques) et met à jour hotspots.json.
+
+Exécuter UNE SEULE FOIS, puis les coordonnées sont sauvegardées.
+"""
+import traci
+import json
+import os
+
+SUMO_CFG = os.path.join(os.path.dirname(__file__), "goma.sumocfg")
+HOTSPOTS  = os.path.join(os.path.dirname(__file__), "hotspots.json")
+
+def convert():
+    # Démarrer SUMO
+    traci.start(["sumo", "-c", SUMO_CFG, "--no-warnings"])
+    traci.simulationStep()
+
+    with open(HOTSPOTS, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+
+    updated = []
+    for hs in data["hotspots"]:
+        lat = hs["latitude"]
+        lon = hs["longitude"]
+        # Conversion via TraCI
+        x, y = traci.simulation.convertGeo(lon, lat, fromGeo=True)
+        hs["sumo_x"] = round(x, 2)
+        hs["sumo_y"] = round(y, 2)
+        print(f"[OK] {hs['nom']} : GPS({lat}, {lon}) -> SUMO({x:.1f}, {y:.1f})")
+        updated.append(hs)
+
+    traci.close()
+
+    # Sauvegarder le fichier mis à jour
+    data["hotspots"] = updated
+    with open(HOTSPOTS, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=4, ensure_ascii=False)
+
+    print("\n[SUCCÈS] hotspots.json mis à jour avec les coordonnées SUMO.")
+
+if __name__ == "__main__":
+    convert()
+\end{lstlisting}
+
+Lance ce script une seule fois~:
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP
+python sumo\convert_hotspots.py
+\end{lstlisting}
+\end{etapebox}
+
+% ============================================================
+% CHAPITRE 2 : ENTRAÎNEMENT PPO
+% ============================================================
+\chapter{Entraîner l'Agent PPO avec Stable-Baselines3}
+
+\section{Comprendre Stable-Baselines3}
+
+\subsection{Qu'est-ce que Stable-Baselines3 ?}
+
+\textbf{Stable-Baselines3} (SB3) est une bibliothèque Python qui fournit des implémentations \textbf{fiables et prêtes à l'emploi} des principaux algorithmes de RL modernes, dont PPO. Elle est développée par des chercheurs de DLR et de l'Université de Lausanne.
+
+\begin{examplebox}{Analogie}
+SB3 est à l'algorithme PPO ce qu'un moteur de voiture est au conducteur~: tu n'as pas besoin de construire le moteur toi-même, tu te concentres sur \textbf{conduire} (configurer et utiliser l'algorithme).
+\end{examplebox}
+
+\subsection{Comment SB3 interagit avec notre environnement}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[node distance=1.8cm, font=\small, >=stealth']
+    \tikzstyle{box} = [draw, rectangle, fill=blue!10, text width=3.5cm,
+                       text centered, minimum height=1cm, rounded corners]
+    \tikzstyle{algo}= [draw, rectangle, fill=green!15, text width=3.5cm,
+                       text centered, minimum height=1cm, rounded corners, thick]
+
+    \node[algo] (ppo)  {PPO (SB3)\\Algorithme};
+    \node[box,  right=2.5cm of ppo] (env) {UlinziPatrolEnv\\(Gymnasium)};
+    \node[box,  below=of env] (sumo){SUMO\\(Simulation)};
+
+    \draw[->, thick] (ppo) -- node[above, font=\scriptsize]{action $a_t$} (env);
+    \draw[->, thick] (env) -- node[right, font=\scriptsize]{$s_{t+1}$, $r_t$} (ppo);
+    \draw[<->, thick, dashed] (env) -- node[right, font=\scriptsize]{TraCI} (sumo);
+
+    \node[above=0.2cm of ppo, font=\footnotesize\itshape]{Stable-Baselines3};
+\end{tikzpicture}
+\caption{Interaction entre PPO (SB3) et l'environnement Gymnasium}
+\end{figure}
+
+\section{Le script d'entraînement complet}
+
+\begin{etapebox}{17 --- Créer le script d'entraînement PPO}
+
+Crée le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash rl\_engine\textbackslash train.py}~:
+
+\begin{lstlisting}[language=Python, caption=train.py --- Script complet d'entraînement PPO]
+"""
+Script d'entraînement de l'agent PPO pour le projet Ulinzi.
+
+Usage :
+    python rl_engine/train.py
+
+Ce script :
+1. Crée l'environnement UlinziPatrolEnv
+2. Instancie l'algorithme PPO de SB3
+3. Lance l'entraînement pour 1 000 000 de timesteps
+4. Sauvegarde le modèle dans rl_engine/models/
+5. Génère les graphiques de performance
+"""
+
+import os
+import sys
+
+# Ajouter le dossier racine au PATH Python
+sys.path.insert(0, os.path.abspath(
+    os.path.join(os.path.dirname(__file__), '..')
+))
+
+from stable_baselines3 import PPO
+from stable_baselines3.common.env_checker import check_env
+from stable_baselines3.common.callbacks import (
+    EvalCallback,
+    CheckpointCallback,
+    BaseCallback
+)
+from stable_baselines3.common.monitor import Monitor
+import numpy as np
+import matplotlib.pyplot as plt
+
+from rl_engine.environment import UlinziPatrolEnv
+
+# ══════════════════════════════════════════
+# CONFIGURATION
+# ══════════════════════════════════════════
+SUMO_CFG    = "sumo/goma.sumocfg"
+HOTSPOTS    = "sumo/hotspots.json"
+MODELS_DIR  = "rl_engine/models"
+LOGS_DIR    = "rl_engine/logs"
+MODEL_NAME  = "ulinzi_ppo_v1"
+TOTAL_STEPS = 1_000_000   # Durée d'entraînement
+EVAL_FREQ   = 10_000      # Évaluer toutes les N étapes
+os.makedirs(MODELS_DIR, exist_ok=True)
+os.makedirs(LOGS_DIR,   exist_ok=True)
+
+
+# ══════════════════════════════════════════
+# CALLBACK PERSONNALISÉ : Afficher la progression
+# ══════════════════════════════════════════
+class ProgressCallback(BaseCallback):
+    """
+    Affiche la progression et la récompense moyenne
+    toutes les 10 000 étapes dans le terminal.
+    """
+
+    def __init__(self, log_freq=10_000, verbose=0):
+        super().__init__(verbose)
+        self.log_freq    = log_freq
+        self.rewards     = []
+        self.mean_rewards = []
+
+    def _on_step(self):
+        # Récupérer la récompense du dernier step
+        if "rewards" in self.locals:
+            self.rewards.extend(self.locals["rewards"].tolist())
+
+        # Log toutes les log_freq étapes
+        if self.n_calls % self.log_freq == 0 and self.rewards:
+            mean_r = np.mean(self.rewards[-1000:])
+            self.mean_rewards.append(mean_r)
+            print(f"[Étape {self.n_calls:>8}] "
+                  f"Récompense moyenne (1000 derniers) : {mean_r:+.2f}")
+        return True
+
+    def plot_learning_curve(self, save_path):
+        """Génère et sauvegarde la courbe d'apprentissage."""
+        if not self.mean_rewards:
+            return
+        plt.figure(figsize=(10, 5))
+        x = [i * self.log_freq for i in range(len(self.mean_rewards))]
+        plt.plot(x, self.mean_rewards, 'b-', linewidth=2, label='Récompense moyenne')
+        plt.xlabel("Timesteps")
+        plt.ylabel("Récompense cumulative")
+        plt.title("Courbe d'apprentissage — Agent PPO Ulinzi")
+        plt.legend()
+        plt.grid(True, alpha=0.3)
+        plt.tight_layout()
+        plt.savefig(save_path, dpi=150, bbox_inches='tight')
+        print(f"[OK] Courbe d'apprentissage sauvegardée : {save_path}")
+        plt.close()
+
+
+# ══════════════════════════════════════════
+# FONCTION PRINCIPALE
+# ══════════════════════════════════════════
+def train():
+    print("=" * 60)
+    print("  ENTRAÎNEMENT PPO — Projet Ulinzi")
+    print("=" * 60)
+
+    # --- 1. Créer l'environnement ---
+    print("\n[1/4] Création de l'environnement...")
+    env = UlinziPatrolEnv(
+        sumo_cfg_path=SUMO_CFG,
+        hotspots_path=HOTSPOTS,
+        render_mode=None,      # Pas d'interface graphique (plus rapide)
+        max_steps=3600
+    )
+
+    # Wrapper Monitor : enregistre automatiquement les récompenses
+    env = Monitor(env, filename=os.path.join(LOGS_DIR, "train_monitor"))
+
+    # Vérifier que l'environnement respecte le standard Gymnasium
+    print("[  ] Vérification de l'environnement Gymnasium...")
+    check_env(env, warn=True)
+    print("[OK] Environnement valide.\n")
+
+    # --- 2. Définir les callbacks ---
+    progress_cb = ProgressCallback(log_freq=10_000)
+
+    eval_env = Monitor(
+        UlinziPatrolEnv(SUMO_CFG, HOTSPOTS, render_mode=None, max_steps=1800)
+    )
+    eval_cb = EvalCallback(
+        eval_env,
+        best_model_save_path=MODELS_DIR,
+        log_path=LOGS_DIR,
+        eval_freq=EVAL_FREQ,
+        n_eval_episodes=3,
+        deterministic=True,
+        render=False,
+        verbose=1
+    )
+
+    checkpoint_cb = CheckpointCallback(
+        save_freq=50_000,
+        save_path=MODELS_DIR,
+        name_prefix=MODEL_NAME,
+        verbose=1
+    )
+
+    # --- 3. Instancier PPO ---
+    print("[2/4] Configuration de l'algorithme PPO...")
+    model = PPO(
+        policy="MlpPolicy",    # Réseau de neurones dense (Multi-Layer Perceptron)
+        env=env,
+        learning_rate=3e-4,    # Taux d'apprentissage
+        n_steps=2048,          # Nombre de steps avant mise à jour
+        batch_size=64,         # Taille des mini-lots
+        n_epochs=10,           # Passes sur les données collectées
+        gamma=0.99,            # Facteur d'escompte
+        gae_lambda=0.95,       # GAE lambda (estimation avantage)
+        clip_range=0.2,        # Epsilon du clipping PPO
+        ent_coef=0.01,         # Bonus d'entropie (exploration)
+        vf_coef=0.5,           # Coefficient de la fonction de valeur
+        max_grad_norm=0.5,     # Clipping du gradient
+        tensorboard_log=LOGS_DIR,
+        verbose=1
+    )
+    print(f"[OK] PPO instancié. Réseau : {model.policy}\n")
+
+    # --- 4. Lancer l'entraînement ---
+    print(f"[3/4] Début de l'entraînement ({TOTAL_STEPS:,} timesteps)...")
+    print(f"      (Cela peut prendre plusieurs heures selon ta machine)\n")
+
+    model.learn(
+        total_timesteps=TOTAL_STEPS,
+        callback=[progress_cb, eval_cb, checkpoint_cb],
+        progress_bar=True
+    )
+
+    # --- 5. Sauvegarder le modèle final ---
+    final_path = os.path.join(MODELS_DIR, MODEL_NAME + "_final")
+    model.save(final_path)
+    print(f"\n[4/4] Modèle sauvegardé : {final_path}.zip")
+
+    # Générer la courbe d'apprentissage
+    curve_path = os.path.join(LOGS_DIR, "learning_curve.png")
+    progress_cb.plot_learning_curve(curve_path)
+
+    env.close()
+    eval_env.close()
+    print("\n[TERMINÉ] Entraînement complet !")
+
+
+if __name__ == "__main__":
+    train()
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{18 --- Lancer l'entraînement}
+\begin{lstlisting}[language=bash]
+# Activer l'environnement virtuel
+cd D:\ULINZI_APP
+.venv\Scripts\activate
+
+# Lancer l'entraînement
+python rl_engine/train.py
+
+# Tu verras quelque chose comme :
+# [Étape    10000] Récompense moyenne (1000 derniers) :  -12.43
+# [Étape    20000] Récompense moyenne (1000 derniers) :  -8.21
+# [Étape    50000] Récompense moyenne (1000 derniers) :  +5.67
+# [Étape   100000] Récompense moyenne (1000 derniers) : +18.34
+# ...
+# [Étape  1000000] Récompense moyenne (1000 derniers) : +45.20
+\end{lstlisting}
+
+\begin{attentionbox}
+L'entraînement prend \textbf{plusieurs heures} selon ta machine. Ne ferme pas le terminal. Si tu dois interrompre, le modèle de checkpoint le plus récent est sauvegardé dans \texttt{rl\_engine/models/}.
+\end{attentionbox}
+\end{etapebox}
+
+\section{Évaluer le modèle entraîné}
+
+\begin{etapebox}{19 --- Créer le script d'évaluation}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash rl\_engine\textbackslash evaluate.py}~:
+
+\begin{lstlisting}[language=Python, caption=evaluate.py --- Tester le modèle entraîné]
+"""
+Évalue le modèle PPO entraîné sur 5 épisodes
+et affiche les métriques de performance.
+"""
+import os, sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from stable_baselines3 import PPO
+from rl_engine.environment import UlinziPatrolEnv
+import numpy as np
+
+MODEL_PATH = "rl_engine/models/best_model.zip"
+SUMO_CFG   = "sumo/goma.sumocfg"
+HOTSPOTS   = "sumo/hotspots.json"
+N_EPISODES = 5
+
+def evaluate():
+    print("=== ÉVALUATION DU MODÈLE ULINZI ===\n")
+
+    model = PPO.load(MODEL_PATH)
+
+    env = UlinziPatrolEnv(
+        sumo_cfg_path=SUMO_CFG,
+        hotspots_path=HOTSPOTS,
+        render_mode="human",   # Afficher la simulation dans SUMO-GUI
+        max_steps=3600
+    )
+
+    all_rewards  = []
+    all_visits   = []
+    all_responses = []
+
+    for episode in range(N_EPISODES):
+        obs, _ = env.reset()
+        total_reward = 0
+        hotspot_visits = 0
+        emergency_responses = 0
+        done = False
+
+        while not done:
+            # Le modèle choisit l'action (politique déterministe)
+            action, _ = model.predict(obs, deterministic=True)
+            obs, reward, terminated, truncated, info = env.step(action)
+            done = terminated or truncated
+            total_reward += reward
+            if reward > 5:
+                hotspot_visits += 1
+            if reward > 15:
+                emergency_responses += 1
+
+        all_rewards.append(total_reward)
+        all_visits.append(hotspot_visits)
+        all_responses.append(emergency_responses)
+        print(f"Épisode {episode+1:2d} | "
+              f"Récompense : {total_reward:+8.1f} | "
+              f"Visites hot spots : {hotspot_visits:4d} | "
+              f"Alertes répondues : {emergency_responses:3d}")
+
+    env.close()
+
+    print(f"\n{'='*55}")
+    print(f"Récompense moyenne    : {np.mean(all_rewards):+.2f} (±{np.std(all_rewards):.2f})")
+    print(f"Visites HS moyennes   : {np.mean(all_visits):.1f}")
+    print(f"Alertes répondues/ep  : {np.mean(all_responses):.1f}")
+
+if __name__ == "__main__":
+    evaluate()
+\end{lstlisting}
+
+\begin{lstlisting}[language=bash]
+python rl_engine/evaluate.py
+\end{lstlisting}
+\end{etapebox}
+
+% ============================================================
+% CHAPITRE 3 : BACKEND FASTAPI
+% ============================================================
+\chapter{Développer le Backend API avec FastAPI}
+
+\section{Qu'est-ce qu'une API REST ?}
+
+\begin{definitionbox}{API REST}
+Une \textbf{API REST} (Application Programming Interface) est un service web qui répond à des requêtes HTTP. C'est le pont entre le frontend (l'interface que l'utilisateur voit) et le backend (les données et la logique métier).\\[0.3cm]
+Exemple~: quand l'utilisateur clique sur \og Signaler une alerte\fg{} dans l'interface, le navigateur envoie une requête HTTP \texttt{POST} au backend, qui enregistre l'alerte en base de données et prévient l'agent RL.
+\end{definitionbox}
+
+\subsection{Les 4 types de requêtes HTTP que nous utilisons}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Méthode} & \textbf{Rôle} & \textbf{Exemple dans Ulinzi} \\ \midrule
+\texttt{GET} & Lire des données & Récupérer la position de la patrouille \\
+\texttt{POST} & Créer une nouvelle ressource & Créer une nouvelle alerte \\
+\texttt{PUT} & Mettre à jour une ressource & Modifier la priorité d'un hot spot \\
+\texttt{DELETE} & Supprimer une ressource & Supprimer une alerte résolue \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Mise en place de la base de données PostgreSQL}
+
+\begin{etapebox}{20 --- Installer et configurer PostgreSQL}
+\begin{enumerate}
+    \item Télécharge PostgreSQL~: \url{https://www.postgresql.org/download/windows/}
+    \item Installe-le (note bien le mot de passe \texttt{postgres} que tu choisis).
+    \item Crée la base de données~:
+\begin{lstlisting}[language=bash]
+# Ouvrir psql (terminal PostgreSQL)
+psql -U postgres
+
+# Créer la base de données du projet
+CREATE DATABASE ulinzi_db;
+
+# Créer un utilisateur dédié
+CREATE USER ulinzi_user WITH PASSWORD 'ulinzi2025';
+GRANT ALL PRIVILEGES ON DATABASE ulinzi_db TO ulinzi_user;
+
+# Quitter
+\q
+\end{lstlisting}
+    \item Crée le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash .env}~:
+\begin{lstlisting}[language=bash]
+DATABASE_URL=postgresql://ulinzi_user:ulinzi2025@localhost:5432/ulinzi_db
+SECRET_KEY=ton-secret-super-long-ici-2025
+SUMO_CFG=sumo/goma.sumocfg
+HOTSPOTS=sumo/hotspots.json
+MODEL_PATH=rl_engine/models/best_model.zip
+\end{lstlisting}
+\end{enumerate}
+\end{etapebox}
+
+\begin{etapebox}{21 --- Créer les modèles de base de données}
+
+Crée le fichier \texttt{D:\textbackslash ULINZI\_APP\textbackslash backend\textbackslash models.py}~:
+
+\begin{lstlisting}[language=Python, caption=models.py --- Modèles SQLAlchemy (ORM)]
+"""
+Définition des tables de la base de données via SQLAlchemy ORM.
+Chaque classe Python ↔ une table dans PostgreSQL.
+"""
+from sqlalchemy import (Column, Integer, Float, String,
+                        Boolean, DateTime, Text)
+from sqlalchemy.orm import declarative_base
+from datetime import datetime, timezone
+
+Base = declarative_base()
+
+
+class Alert(Base):
+    """
+    Table des alertes émises par les citoyens ou les capteurs.
+    """
+    __tablename__ = "alerts"
+
+    id          = Column(Integer, primary_key=True, index=True)
+    latitude    = Column(Float,  nullable=False)
+    longitude   = Column(Float,  nullable=False)
+    sumo_x      = Column(Float,  nullable=True)
+    sumo_y      = Column(Float,  nullable=True)
+    type_alerte = Column(String(50), default="incident")
+    description = Column(Text, nullable=True)
+    resolved    = Column(Boolean, default=False)
+    created_at  = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    resolved_at = Column(DateTime, nullable=True)
+
+
+class PatrolLog(Base):
+    """
+    Historique des positions de la patrouille.
+    Enregistré toutes les 10 secondes.
+    """
+    __tablename__ = "patrol_logs"
+
+    id         = Column(Integer, primary_key=True, index=True)
+    latitude   = Column(Float, nullable=False)
+    longitude  = Column(Float, nullable=False)
+    speed_kmh  = Column(Float, default=0.0)
+    timestamp  = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    edge_id    = Column(String(100), nullable=True)
+
+
+class HotSpot(Base):
+    """
+    Table des zones à risque identifiées.
+    """
+    __tablename__ = "hotspots"
+
+    id              = Column(Integer, primary_key=True, index=True)
+    nom             = Column(String(200), nullable=False)
+    latitude        = Column(Float, nullable=False)
+    longitude       = Column(Float, nullable=False)
+    priorite        = Column(Float, default=0.5)
+    rayon_metres    = Column(Float, default=200.0)
+    actif           = Column(Boolean, default=True)
+    derniere_visite = Column(DateTime, nullable=True)
+    created_at      = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{22 --- Créer la connexion à la base de données}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash backend\textbackslash database.py}~:
+
+\begin{lstlisting}[language=Python, caption=database.py --- Connexion SQLAlchemy]
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from backend.models import Base
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+# Créer le moteur SQLAlchemy
+engine = create_engine(DATABASE_URL, echo=False)
+
+# Créer la session factory
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+def create_tables():
+    """Crée toutes les tables si elles n'existent pas."""
+    Base.metadata.create_all(bind=engine)
+
+def get_db():
+    """
+    Dépendance FastAPI : fournit une session DB par requête HTTP.
+    Utilisation : def ma_route(db: Session = Depends(get_db))
+    """
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{23 --- Créer les routes API}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash backend\textbackslash routes\textbackslash alerts.py}~:
+
+\begin{lstlisting}[language=Python, caption=routes/alerts.py --- API des alertes]
+"""
+Routes FastAPI pour la gestion des alertes de sécurité.
+"""
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+from pydantic import BaseModel
+from typing import Optional
+from datetime import datetime, timezone
+
+from backend.database import get_db
+from backend.models import Alert
+
+router = APIRouter(prefix="/alerts", tags=["Alertes"])
+
+
+# --- Schémas Pydantic (validation des données entrantes/sortantes) ---
+
+class AlertCreate(BaseModel):
+    """Données nécessaires pour créer une alerte."""
+    latitude:    float
+    longitude:   float
+    type_alerte: str = "incident"
+    description: Optional[str] = None
+
+class AlertResponse(BaseModel):
+    """Données retournées par l'API pour une alerte."""
+    id:          int
+    latitude:    float
+    longitude:   float
+    type_alerte: str
+    description: Optional[str]
+    resolved:    bool
+    created_at:  datetime
+
+    class Config:
+        from_attributes = True
+
+
+# --- Endpoints ---
+
+@router.get("/", response_model=list[AlertResponse])
+def get_all_alerts(resolved: bool = False, db: Session = Depends(get_db)):
+    """
+    Récupère toutes les alertes.
+    Paramètre optionnel : ?resolved=true pour voir les alertes résolues.
+    """
+    return db.query(Alert).filter(Alert.resolved == resolved).all()
+
+
+@router.post("/", response_model=AlertResponse,
+             status_code=status.HTTP_201_CREATED)
+def create_alert(alert_data: AlertCreate, db: Session = Depends(get_db)):
+    """
+    Crée une nouvelle alerte de sécurité.
+    Le moteur RL sera notifié automatiquement.
+    """
+    new_alert = Alert(
+        latitude=alert_data.latitude,
+        longitude=alert_data.longitude,
+        type_alerte=alert_data.type_alerte,
+        description=alert_data.description
+    )
+    db.add(new_alert)
+    db.commit()
+    db.refresh(new_alert)
+    return new_alert
+
+
+@router.put("/{alert_id}/resolve", response_model=AlertResponse)
+def resolve_alert(alert_id: int, db: Session = Depends(get_db)):
+    """Marque une alerte comme résolue."""
+    alert = db.query(Alert).filter(Alert.id == alert_id).first()
+    if not alert:
+        raise HTTPException(status_code=404, detail="Alerte introuvable")
+    alert.resolved    = True
+    alert.resolved_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(alert)
+    return alert
+
+
+@router.delete("/{alert_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_alert(alert_id: int, db: Session = Depends(get_db)):
+    """Supprime définitivement une alerte de la base de données."""
+    alert = db.query(Alert).filter(Alert.id == alert_id).first()
+    if not alert:
+        raise HTTPException(status_code=404, detail="Alerte introuvable")
+    db.delete(alert)
+    db.commit()
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{24 --- Créer le point d'entrée principal FastAPI}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash backend\textbackslash main.py}~:
+
+\begin{lstlisting}[language=Python, caption=backend/main.py --- Application FastAPI principale]
+"""
+Point d'entrée principal du serveur backend Ulinzi.
+Démarre avec : uvicorn backend.main:app --reload --port 8000
+"""
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.database import create_tables
+from backend.routes import alerts
+
+# --- Créer l'application ---
+app = FastAPI(
+    title="Ulinzi — API de Sécurité Urbaine",
+    description="API REST pour l'optimisation des patrouilles de Goma.",
+    version="1.0.0",
+    docs_url="/docs",       # Interface Swagger auto (très utile pour tester)
+    redoc_url="/redoc"
+)
+
+# --- CORS : autoriser le frontend Next.js à appeler l'API ---
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],  # URL du frontend
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# --- Créer les tables au démarrage ---
+@app.on_event("startup")
+async def startup_event():
+    create_tables()
+    print("[OK] Tables créées / vérifiées dans PostgreSQL.")
+
+# --- Inclure les routes ---
+app.include_router(alerts.router)
+
+# --- Route de santé (healthcheck) ---
+@app.get("/", tags=["Santé"])
+def health_check():
+    return {"statut": "ok", "projet": "Ulinzi", "version": "1.0.0"}
+\end{lstlisting}
+
+Démarre le serveur backend~:
+\begin{lstlisting}[language=bash]
+uvicorn backend.main:app --reload --port 8000
+
+# Puis ouvre dans ton navigateur :
+# http://localhost:8000/docs
+# Tu verras l'interface Swagger interactive pour tester tous les endpoints
+\end{lstlisting}
+\end{etapebox}
+
+% ============================================================
+% CHAPITRE 4 : FRONTEND NEXT.JS
+% ============================================================
+\chapter{Développer le Frontend avec Next.js}
+
+\section{Initialiser le projet Next.js}
+
+\begin{etapebox}{25 --- Installer Node.js et créer le projet}
+\begin{enumerate}
+    \item Télécharge Node.js 18+~: \url{https://nodejs.org/en/download/}
+    \item Installe-le (tout par défaut). Vérifie~:
+\begin{lstlisting}[language=bash]
+node --version    # v18.x.x ou supérieur
+npm --version     # 9.x.x ou supérieur
+\end{lstlisting}
+    \item Crée le projet Next.js dans le dossier frontend~:
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP\frontend
+
+npx create-next-app@latest . --typescript --eslint --app --no-tailwind
+
+# Répondre aux questions :
+# Would you like to use src/ directory? -> No
+# Would you like to customize the default import alias? -> No
+\end{lstlisting}
+    \item Installer les dépendances supplémentaires~:
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP\frontend
+npm install leaflet react-leaflet @types/leaflet axios
+\end{lstlisting}
+\end{enumerate}
+\end{etapebox}
+
+\section{Créer la carte Leaflet interactive}
+
+\begin{definitionbox}{Leaflet}
+\textbf{Leaflet} est la bibliothèque JavaScript la plus populaire pour créer des cartes interactives dans un navigateur. Elle affichera la carte de Goma avec~:
+\begin{itemize}
+    \item La position en temps réel de la patrouille (marqueur animé).
+    \item Les hot spots (cercles colorés sur la carte).
+    \item Les alertes actives (marqueurs rouges clignotants).
+\end{itemize}
+\end{definitionbox}
+
+\begin{etapebox}{26 --- Créer le composant Carte}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash frontend\textbackslash components\textbackslash PatrolMap.tsx}~:
+
+\begin{lstlisting}[language=Python, caption=PatrolMap.tsx --- Composant carte interactif]
+'use client';
+
+import { useEffect, useState, useRef } from 'react';
+import dynamic from 'next/dynamic';
+
+// Les types Leaflet
+interface Position {
+  lat: number;
+  lng: number;
+}
+
+interface Alert {
+  id: number;
+  latitude: number;
+  longitude: number;
+  type_alerte: string;
+  resolved: boolean;
+}
+
+interface HotSpot {
+  id: number;
+  nom: string;
+  latitude: number;
+  longitude: number;
+  priorite: number;
+  rayon_metres: number;
+}
+
+// Coordonnées du centre de Goma
+const GOMA_CENTER: Position = { lat: -1.6758, lng: 29.2285 };
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
+// Composant carte (chargé côté client uniquement car Leaflet n'est pas SSR)
+function MapComponent() {
+  const [patrolPos, setPatrolPos] = useState<Position>(GOMA_CENTER);
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const [hotspots, setHotspots] = useState<HotSpot[]>([]);
+  const mapRef = useRef<any>(null);
+  const patrolMarkerRef = useRef<any>(null);
+
+  useEffect(() => {
+    // Import dynamique de Leaflet (évite l'erreur SSR)
+    import('leaflet').then((L) => {
+      if (mapRef.current) return; // Éviter la double initialisation
+
+      // Créer la carte centrée sur Goma
+      const map = L.map('patrol-map').setView(
+        [GOMA_CENTER.lat, GOMA_CENTER.lng], 14
+      );
+
+      // Ajouter les tuiles OpenStreetMap (gratuit)
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Marqueur de la patrouille (icône personnalisée)
+      const patrolIcon = L.icon({
+        iconUrl: '/patrol-icon.png',
+        iconSize: [40, 40],
+        iconAnchor: [20, 40]
+      });
+      patrolMarkerRef.current = L.marker(
+        [GOMA_CENTER.lat, GOMA_CENTER.lng],
+        { icon: patrolIcon }
+      ).addTo(map).bindPopup('Unité de Patrouille');
+
+      mapRef.current = map;
+    });
+  }, []);
+
+  // Charger les alertes depuis l'API
+  useEffect(() => {
+    const fetchAlerts = async () => {
+      try {
+        const response = await fetch(`${API_URL}/alerts/?resolved=false`);
+        const data = await response.json();
+        setAlerts(data);
+      } catch (err) {
+        console.error('Erreur chargement alertes:', err);
+      }
+    };
+
+    fetchAlerts();
+    const interval = setInterval(fetchAlerts, 5000); // Actualiser toutes les 5s
+    return () => clearInterval(interval);
+  }, []);
+
+  // Mettre à jour les alertes sur la carte
+  useEffect(() => {
+    if (!mapRef.current) return;
+    import('leaflet').then((L) => {
+      alerts.forEach((alert) => {
+        L.circle([alert.latitude, alert.longitude], {
+          color: 'red',
+          fillColor: '#f03',
+          fillOpacity: 0.5,
+          radius: 100
+        }).addTo(mapRef.current)
+          .bindPopup(`�� Alerte : ${alert.type_alerte}`);
+      });
+    });
+  }, [alerts]);
+
+  return (
+    <div
+      id="patrol-map"
+      style={{ width: '100%', height: '600px', borderRadius: '12px' }}
+    />
+  );
+}
+
+export default MapComponent;
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{27 --- Créer la page principale du dashboard}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash frontend\textbackslash app\textbackslash page.tsx}~:
+
+\begin{lstlisting}[language=Python, caption=page.tsx --- Dashboard principal Ulinzi]
+'use client';
+
+import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+
+// Charger la carte uniquement côté client (pas SSR)
+const PatrolMap = dynamic(() => import('../components/PatrolMap'), {
+  ssr: false,
+  loading: () => (
+    <div style={{ height: 600, display: 'flex', alignItems: 'center',
+                  justifyContent: 'center', background: '#f5f5f5',
+                  borderRadius: 12 }}>
+      Chargement de la carte...
+    </div>
+  ),
+});
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
+interface AlertForm {
+  latitude: string;
+  longitude: string;
+  type_alerte: string;
+  description: string;
+}
+
+export default function DashboardPage() {
+  const [alertForm, setAlertForm] = useState<AlertForm>({
+    latitude: '-1.6758',
+    longitude: '29.2285',
+    type_alerte: 'incident',
+    description: ''
+  });
+  const [submitStatus, setSubmitStatus] = useState<string>('');
+
+  const handleAlertSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const response = await fetch(`${API_URL}/alerts/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          latitude:    parseFloat(alertForm.latitude),
+          longitude:   parseFloat(alertForm.longitude),
+          type_alerte: alertForm.type_alerte,
+          description: alertForm.description
+        })
+      });
+      if (response.ok) {
+        setSubmitStatus('✅ Alerte envoyée avec succès !');
+        setTimeout(() => setSubmitStatus(''), 3000);
+      }
+    } catch (err) {
+      setSubmitStatus('❌ Erreur de connexion au serveur.');
+    }
+  };
+
+  return (
+    <main style={{ fontFamily: 'sans-serif', padding: '2rem',
+                   maxWidth: 1200, margin: '0 auto' }}>
+      {/* En-tête */}
+      <header style={{ display: 'flex', justifyContent: 'space-between',
+                       alignItems: 'center', marginBottom: '2rem' }}>
+        <div>
+          <h1 style={{ margin: 0, color: '#1a1a2e' }}>
+            ��️ Ulinzi — Centre de Commandement
+          </h1>
+          <p style={{ color: '#666', margin: '0.5rem 0 0' }}>
+            Optimisation des Patrouilles de Sécurité — Ville de Goma
+          </p>
+        </div>
+        <div style={{ background: '#e8f5e9', padding: '0.5rem 1rem',
+                      borderRadius: 8, color: '#2e7d32' }}>
+          ● Système Actif
+        </div>
+      </header>
+
+      {/* Carte de patrouille */}
+      <section style={{ marginBottom: '2rem' }}>
+        <h2 style={{ color: '#1a237e' }}>Carte en Temps Réel</h2>
+        <PatrolMap />
+      </section>
+
+      {/* Formulaire de signalement d'alerte */}
+      <section style={{
+        background: '#fff3e0', padding: '1.5rem',
+        borderRadius: 12, border: '1px solid #ff9800'
+      }}>
+        <h2 style={{ color: '#e65100', marginTop: 0 }}>
+          �� Signaler un Incident
+        </h2>
+        <form onSubmit={handleAlertSubmit}
+              style={{ display: 'grid', gridTemplateColumns: '1fr 1fr',
+                       gap: '1rem' }}>
+          <div>
+            <label>Latitude</label><br />
+            <input type="number" step="0.0001"
+              value={alertForm.latitude}
+              onChange={e => setAlertForm({...alertForm, latitude: e.target.value})}
+              style={{ width: '100%', padding: '0.5rem',
+                       borderRadius: 6, border: '1px solid #ccc' }}
+            />
+          </div>
+          <div>
+            <label>Longitude</label><br />
+            <input type="number" step="0.0001"
+              value={alertForm.longitude}
+              onChange={e => setAlertForm({...alertForm, longitude: e.target.value})}
+              style={{ width: '100%', padding: '0.5rem',
+                       borderRadius: 6, border: '1px solid #ccc' }}
+            />
+          </div>
+          <div>
+            <label>Type d&apos;alerte</label><br />
+            <select value={alertForm.type_alerte}
+              onChange={e => setAlertForm({...alertForm, type_alerte: e.target.value})}
+              style={{ width: '100%', padding: '0.5rem',
+                       borderRadius: 6, border: '1px solid #ccc' }}>
+              <option value="incident">Incident</option>
+              <option value="vol">Vol</option>
+              <option value="bagarre">Bagarre</option>
+              <option value="urgence">Urgence Médicale</option>
+            </select>
+          </div>
+          <div>
+            <label>Description</label><br />
+            <input type="text" placeholder="Détails de l'incident..."
+              value={alertForm.description}
+              onChange={e => setAlertForm({...alertForm, description: e.target.value})}
+              style={{ width: '100%', padding: '0.5rem',
+                       borderRadius: 6, border: '1px solid #ccc' }}
+            />
+          </div>
+          <div style={{ gridColumn: '1 / -1' }}>
+            <button type="submit"
+              style={{ background: '#d32f2f', color: '#fff',
+                       border: 'none', padding: '0.8rem 2rem',
+                       borderRadius: 8, cursor: 'pointer',
+                       fontSize: '1rem', fontWeight: 'bold' }}>
+              Envoyer l&apos;Alerte
+            </button>
+            {submitStatus && (
+              <span style={{ marginLeft: '1rem', fontWeight: 'bold' }}>
+                {submitStatus}
+              </span>
+            )}
+          </div>
+        </form>
+      </section>
+    </main>
+  );
+}
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{28 --- Configurer les variables d'environnement du frontend}
+
+Crée \texttt{D:\textbackslash ULINZI\_APP\textbackslash frontend\textbackslash .env.local}~:
+\begin{lstlisting}[language=bash]
+NEXT_PUBLIC_API_URL=http://localhost:8000
+\end{lstlisting}
+
+Démarrer le frontend~:
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP\frontend
+npm run dev
+
+# Ouvrir dans le navigateur : http://localhost:3000
+\end{lstlisting}
+\end{etapebox}
+
+% ============================================================
+% CHAPITRE 5 : CONNECTER TOUT ET TESTER
+% ============================================================
+\chapter{Connexion Globale et Tests d'Intégration}
+
+\section{Lancer tout le système en même temps}
+
+Pour que le projet fonctionne, \textbf{3 processus doivent tourner simultanément}. Ouvre 3 terminaux~:
+
+\begin{etapebox}{29 --- Terminal 1 : Le backend FastAPI}
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP
+.venv\Scripts\activate
+uvicorn backend.main:app --reload --port 8000
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{30 --- Terminal 2 : SUMO (simulation en cours)}
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP
+.venv\Scripts\activate
+# Lancer la simulation avec l'agent PPO entraîné
+python rl_engine/evaluate.py
+# Cela démarre SUMO-GUI avec l'agent qui patrouille
+\end{lstlisting}
+\end{etapebox}
+
+\begin{etapebox}{31 --- Terminal 3 : Le frontend Next.js}
+\begin{lstlisting}[language=bash]
+cd D:\ULINZI_APP\frontend
+npm run dev
+\end{lstlisting}
+\end{etapebox}
+
+\section{Tests d'intégration}
+
+\subsection{Test 1 : Vérifier que l'API fonctionne}
+
+\begin{lstlisting}[language=bash]
+# Test de santé
+curl http://localhost:8000/
+# Réponse attendue : {"statut":"ok","projet":"Ulinzi","version":"1.0.0"}
+
+# Créer une alerte de test
+curl -X POST http://localhost:8000/alerts/ \
+     -H "Content-Type: application/json" \
+     -d '{"latitude":-1.6758,"longitude":29.2285,"type_alerte":"vol"}'
+# Réponse : {"id":1,"latitude":-1.6758,...,"resolved":false,...}
+
+# Voir les alertes actives
+curl http://localhost:8000/alerts/
+\end{lstlisting}
+
+\subsection{Test 2 : Tester le formulaire frontend}
+\begin{enumerate}
+    \item Ouvre \url{http://localhost:3000}
+    \item Tu dois voir le dashboard avec la carte de Goma.
+    \item Remplis le formulaire et clique sur \og Envoyer l'Alerte\fg{}.
+    \item L'alerte doit apparaître dans \url{http://localhost:8000/alerts/}.
+\end{enumerate}
+
+\section{Diagramme de séquence complet}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[node distance=0.8cm, font=\scriptsize, >=stealth']
+    % Colonnes
+    \node (user)     at (0,0)   [draw, rectangle, minimum width=1.8cm, fill=blue!10] {Utilisateur};
+    \node (front)    at (3.5,0) [draw, rectangle, minimum width=1.8cm, fill=green!10] {Next.js};
+    \node (api)      at (7,0)   [draw, rectangle, minimum width=1.8cm, fill=orange!10] {FastAPI};
+    \node (db)       at (10,0)  [draw, rectangle, minimum width=1.8cm, fill=gray!20] {PostgreSQL};
+    \node (rl)       at (13,0)  [draw, rectangle, minimum width=1.8cm, fill=purple!10] {Moteur RL};
+
+    % Lignes de vie
+    \foreach \x in {0,3.5,7,10,13}
+        \draw[dashed, gray] (\x,-0.4) -- (\x,-6.5);
+
+    % Actions
+    \draw[->, thick] (0,-0.7)  -- node[above, font=\tiny]{POST alerte} (3.5,-0.7);
+    \draw[->, thick] (3.5,-1.2) -- node[above, font=\tiny]{POST /alerts/} (7,-1.2);
+    \draw[->, thick] (7,-1.7)  -- node[above, font=\tiny]{INSERT} (10,-1.7);
+    \draw[<-, thick] (7,-2.2)  -- node[above, font=\tiny]{id=42} (10,-2.2);
+    \draw[->, thick] (7,-2.7)  -- node[above, font=\tiny]{trigger\_emergency()} (13,-2.7);
+    \draw[<-, thick] (3.5,-3.2) -- node[above, font=\tiny]{201 Created} (7,-3.2);
+    \draw[<-, thick] (0,-3.7)  -- node[above, font=\tiny]{Alerte affichée} (3.5,-3.7);
+    \draw[->, thick] (13,-4.2) -- node[above, font=\tiny]{Nouveau trajet calculé} (13,-4.2);
+    \draw[->, thick] (3.5,-4.7) -- node[above, font=\tiny]{GET /patrol/position} (7,-4.7);
+    \draw[<-, thick] (3.5,-5.2) -- node[above, font=\tiny]{lat,lon} (7,-5.2);
+    \draw[->, thick] (0,-5.7)  -- node[above, font=\tiny]{Marqueur déplacé} (3.5,-5.7);
+\end{tikzpicture}
+\caption{Séquence complète : du signalement de l'alerte au recalcul de la patrouille}
+\end{figure}
+
+% ============================================================
+% CONCLUSION PARTIE 2
+% ============================================================
+\chapter*{Conclusion de la Partie 2 et Annonce de la Partie 3}
+\addcontentsline{toc}{chapter}{Conclusion de la Partie 2 et Annonce de la Partie 3}
+
+\section*{Ce que tu as réalisé dans la Partie 2}
+
+\begin{itemize}
+    \item[\checkmark] Complété l'environnement \texttt{UlinziPatrolEnv} avec le vrai espace d'actions basé sur le graphe routier de Goma.
+    \item[\checkmark] Converti les coordonnées GPS des hot spots en coordonnées SUMO.
+    \item[\checkmark] Écrit le script d'entraînement PPO complet avec callbacks de monitoring.
+    \item[\checkmark] Développé le backend FastAPI avec PostgreSQL (modèles, routes, CRUD).
+    \item[\checkmark] Développé le frontend Next.js avec la carte Leaflet et le formulaire d'alertes.
+    \item[\checkmark] Testé l'intégration complète des 3 composants.
+\end{itemize}
+
+\section*{Ce que la Partie 3 couvrira}
+
+\begin{enumerate}
+    \item \textbf{Analyse des résultats} : Comment lire et interpréter la courbe d'apprentissage, calculer les KPIs (visites hot spots/h, temps de réponse moyen).
+    \item \textbf{Comparaison} : Agent RL vs patrouille aléatoire (baseline) --- chiffrer les gains.
+    \item \textbf{Rédaction de la discussion} : Arguments pour défendre les résultats, analyse des limites.
+    \item \textbf{Préparation de la soutenance} : Structure du diaporama, questions fréquentes du jury, défense orale.
+    \item \textbf{Mise en production sur GitHub Pages / Render} : Déployer le projet pour que le jury puisse le voir.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!80!black,
+                  title=\textbf{Checklist avant de passer à la Partie 3}]
+\begin{itemize}
+    \item[$\square$] \texttt{environment.py} complet et testé avec \texttt{check\_env()}.
+    \item[$\square$] Hotspots convertis en coordonnées SUMO dans \texttt{hotspots.json}.
+    \item[$\square$] Script \texttt{train.py} lancé (même partiellement : au moins 100k steps).
+    \item[$\square$] Backend démarré sur \url{http://localhost:8000} sans erreur.
+    \item[$\square$] Frontend affiché sur \url{http://localhost:3000} avec la carte.
+    \item[$\square$] Au moins une alerte créée via le formulaire et visible dans l'API.
+    \item[$\square$] Code poussé sur GitHub (\texttt{git push origin main}).
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
